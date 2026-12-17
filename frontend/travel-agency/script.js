@@ -26,10 +26,10 @@ class Header extends HTMLElement {
         this.innerHTML = `
         <div class="header__left">
             <div class="header__left__instagram">
-                <a href="https://www.instagram.com/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812057609453589/image.png" alt="instagram"></a>
+                <a href="https://www.instagram.com/"><img src="https://storage.googleapis.com/portfolio-jrubin-travel-agency-assets/instagram-icon.webp" alt="instagram"></a>
             </div>
             <div class="header__left__pinterest">
-                <a href="https://www.pinterest.fr/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812024768057445/image.png" alt="pinterest"></a>
+                <a href="https://www.pinterest.fr/"><img src="https://storage.googleapis.com/portfolio-jrubin-travel-agency-assets/pinterest-icon.webp" alt="pinterest"></a>
             </div>
         </div>
         <div class="header__center header__text">
@@ -106,10 +106,10 @@ class Footer extends HTMLElement {
         </div>
         <div class="footer__socials">
             <div class="footer__socials__instagram">
-                <a href="https://www.instagram.com/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812057609453589/image.png" alt="instagram"></a>
+                <a href="https://www.instagram.com/"><img src="https://storage.googleapis.com/portfolio-jrubin-travel-agency-assets/instagram-icon.webp" alt="instagram"></a>
             </div>
             <div class="footer__socials__pinterest">
-                <a href="https://www.pinterest.fr/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812024768057445/image.png" alt="pinterest"></a>
+                <a href="https://www.pinterest.fr/"><img src="https://storage.googleapis.com/portfolio-jrubin-travel-agency-assets/pinterest-icon.webp" alt="pinterest"></a>
             </div>
         </div>
       `;
