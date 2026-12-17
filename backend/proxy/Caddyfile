@@ -17,6 +17,15 @@
         }
     }
 
+    # Static travel-agency site: relative links need the trailing slash
+    redir /travel-agency /travel-agency/ 301
+    handle_path /travel-agency/* {
+        reverse_proxy {$TRAVEL_AGENCY_SERVICE_URL} {
+            header_up Host {http.reverse_proxy.upstream.hostport}
+            header_up X-Forwarded-Proto https
+        }
+    }
+
     # Route requests for /portfolio to the "portfolio" service
     handle_path /portfolio* {
         # Proxy the request to the portfolio service.

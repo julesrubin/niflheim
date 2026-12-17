@@ -43,6 +43,14 @@ locals {
         _DOCKER_FOLDERS = "frontend/portfolio"
       }
     },
+    travel-agency = {
+      included_files = ["gcp/services/travel-agency/**", "frontend/travel-agency/**"]
+      ignored_files  = local.doc_only_ignores
+      substitutions = {
+        _SUBFOLDER      = "gcp/services/travel-agency"
+        _DOCKER_FOLDERS = "frontend/travel-agency"
+      }
+    },
     api = {
       included_files = ["gcp/services/api/**", "backend/api/**"]
       ignored_files  = local.doc_only_ignores

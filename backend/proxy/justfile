@@ -11,6 +11,7 @@ DOCKER_IMAGE := GCP_REGION + "-docker.pkg.dev/" + GCP_PROJECT + "/" + ARTIFACT_R
 LOCAL_PORT := "8080"
 API_SERVICE_URL := "http://host.docker.internal:8000"
 PORTFOLIO_SERVICE_URL := "http://host.docker.internal:3000"
+TRAVEL_AGENCY_SERVICE_URL := "http://host.docker.internal:8081"
 
 # Build Docker image for GCP Cloud Run
 [group('docker')]
@@ -44,6 +45,7 @@ run:
         -e PORT={{ LOCAL_PORT }} \
         -e API_SERVICE_URL={{ API_SERVICE_URL }} \
         -e PORTFOLIO_SERVICE_URL={{ PORTFOLIO_SERVICE_URL }} \
+        -e TRAVEL_AGENCY_SERVICE_URL={{ TRAVEL_AGENCY_SERVICE_URL }} \
         {{ DOCKER_IMAGE }}:latest
 
 # Run Docker container with custom environment variables
@@ -56,6 +58,7 @@ run-custom port api_url portfolio_url:
         -e PORT={{ port }} \
         -e API_SERVICE_URL={{ api_url }} \
         -e PORTFOLIO_SERVICE_URL={{ portfolio_url }} \
+        -e TRAVEL_AGENCY_SERVICE_URL={{ TRAVEL_AGENCY_SERVICE_URL }} \
         {{ DOCKER_IMAGE }}:latest
 
 # Test proxy health check
