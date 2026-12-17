@@ -1,43 +1,65 @@
-import { useSearchParams } from "react-router"
+import { Link, useSearchParams } from "react-router"
 
-import { TripPolaroid } from "@/components/trips/trip-polaroid"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Container } from "@/components/layout/container"
+import { PageHeading } from "@/components/page-heading"
+import { TripGrid } from "@/components/trips/trip-grid"
+import { Button } from "@/components/ui/button"
 import { TRIPS } from "@/data/trips"
-import { applyFilter, FILTERS, parseFilter } from "@/lib/filters"
+import { applyFilter, filterCount, filterHref, FILTERS, parseFilter } from "@/lib/filters"
+import { cn } from "@/lib/utils"
 
 export function TripsPage() {
-  const [params, setParams] = useSearchParams()
-  const filter = parseFilter(params.get("filtre"))
+  const filter = parseFilter(useSearchParams()[0].get("filtre"))
   const trips = applyFilter(TRIPS, filter)
   const label = FILTERS.find((f) => f.value === filter)?.label
 
   return (
-    <>
-      <title>Voyages · ABAD</title>
-      <h1 className="self-center font-serif text-5xl font-semibold">Voyages</h1>
-      <h2 className="mt-6 self-center text-center text-2xl tracking-wide text-stone uppercase md:text-[2rem]">
-        {filter === "all" ? "Toutes les destinations" : label}
-      </h2>
+    <Container className="py-12 lg:py-16">
+      <title>{filter === "all" ? "Voyages · ABAD" : `${label} · ABAD`}</title>
+      <PageHeading
+        eyebrow={filter === "all" ? "Toutes les destinations" : label}
+        title="Voyages"
+        lead="Chaque escapade avec sa durée, son budget et la bande qui était du voyage."
+      />
 
-      <Tabs
-        value={filter}
-        onValueChange={(value) => setParams(value === "all" ? {} : { filtre: value }, { replace: true })}
-        className="my-8 max-w-full self-center"
-      >
-        <TabsList className="h-auto max-w-full justify-start overflow-x-auto bg-blush">
-          {FILTERS.map((f) => (
-            <TabsTrigger key={f.value} value={f.value} className="px-4 tracking-widest uppercase">
+      <nav aria-label="Filtrer les voyages" className="mt-10 flex flex-wrap justify-center gap-2">
+        {FILTERS.map((f) => {
+          const active = f.value === filter
+          return (
+            <Link
+              key={f.value}
+              to={filterHref(f.value)}
+              replace
+              preventScrollReset
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                active
+                  ? "border-navy bg-navy text-white"
+                  : "border-navy/20 bg-white text-navy hover:border-navy/60 hover:bg-blush/50",
+              )}
+            >
               {f.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+              <span className={cn("text-xs tabular-nums", active ? "text-white/70" : "text-stone")}>
+                {filterCount(f.value)}
+              </span>
+            </Link>
+          )
+        })}
+      </nav>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-8">
-        {trips.map((trip) => (
-          <TripPolaroid key={trip.slug} trip={trip} />
-        ))}
+      <div className="mt-12">
+        {trips.length > 0 ? (
+          <TripGrid trips={trips} />
+        ) : (
+          <div className="flex flex-col items-center gap-6 py-16 text-center">
+            <p className="font-serif text-xl text-ink">Pas encore de voyage dans cette catégorie.</p>
+            <Button asChild variant="outline">
+              <Link to="/trips">Voir tous les voyages</Link>
+            </Button>
+          </div>
+        )}
       </div>
-    </>
+    </Container>
   )
 }

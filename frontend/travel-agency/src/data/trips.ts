@@ -8,7 +8,7 @@ export type Trip = {
   region: Region
   roadTrip: boolean
   duration: string | null
-  /** Total budget per person, in euros. */
+  /** Budget as Lucie recorded it, in euros (per person or for the group is not specified). */
   budget: number | null
   who: string
   image?: string
