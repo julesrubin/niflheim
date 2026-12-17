@@ -11,6 +11,7 @@ This is a Caddy-based reverse proxy service that routes traffic between the API 
 **Proxy Pattern**: Caddy acts as the entry point for all HTTP traffic, routing requests based on path prefixes:
 - `/api/*` → Routes to API service via `$API_SERVICE_URL`
 - `/portfolio/*` → Routes to portfolio service via `$PORTFOLIO_SERVICE_URL`
+- `/travel-agency/*` → Routes to travel-agency static site via `$TRAVEL_AGENCY_SERVICE_URL` (`/travel-agency` redirects to `/travel-agency/`)
 - `/` → Redirects to `/portfolio` (301)
 - `/health` → Returns 200 OK for health checks
 
@@ -26,6 +27,7 @@ Required for runtime configuration:
 - `PORT` - Port Caddy listens on
 - `API_SERVICE_URL` - Backend API service URL
 - `PORTFOLIO_SERVICE_URL` - Backend portfolio service URL
+- `TRAVEL_AGENCY_SERVICE_URL` - Travel-agency static site URL
 
 ## Docker Operations
 

@@ -3,6 +3,7 @@ locals {
   proxied_cloud_run_services = [
     "portfolio",
     "api",
+    "travel-agency",
   ]
 }
 
@@ -19,7 +20,7 @@ module "proxy_service" {
   service_account = data.google_service_account.proxy_invoker.email
   env_vars = {
     for v in local.proxied_cloud_run_services :
-    "${upper(v)}_SERVICE_URL" => "https://${v}-${var.project_number}.${var.region}.run.app"
+    "${upper(replace(v, "-", "_"))}_SERVICE_URL" => "https://${v}-${var.project_number}.${var.region}.run.app"
   }
 }
 
