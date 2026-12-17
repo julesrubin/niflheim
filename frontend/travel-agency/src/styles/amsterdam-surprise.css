@@ -1,19 +1,14 @@
-/* Amsterdam surprise page — standalone, does not use style.css */
+/* Amsterdam surprise page: standalone look, scoped under .surprise-page and
+   loaded only with its lazy route chunk. */
 
-:root {
-    --navy: #2D3047;
-    --blue: #1F628E;
-    --pink: #FFE4E1;
-    --grey: #737373;
-    --paper: #FFFDF9;
-}
+.surprise-page {
+    --navy: var(--color-navy);
+    --blue: var(--color-ocean);
+    --pink: var(--color-blush);
+    --grey: var(--color-stone);
+    --paper: var(--color-paper);
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
+    min-height: 100dvh;
     background: var(--pink);
     color: var(--navy);
     font-family: 'Montserrat', sans-serif;
