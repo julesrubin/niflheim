@@ -1,8 +1,11 @@
 # CLAUDE.md
 
-Static HTML/CSS/JS site (Abad Travel Agency) served by nginx on Cloud Run, mounted at `/travel-agency/` behind Caddy.
+Abad Travel Agency: React 19 SPA (Vite + TypeScript + Tailwind v4 + shadcn/ui), built to static files and served by nginx on Cloud Run, mounted at `/travel-agency/` behind Caddy.
 
-- Content comes from github.com/julesrubin/AbadTravelAgency, copied as-is.
-- Caddy strips `/travel-agency`; all site links are relative, so the URL must keep its trailing slash (Caddyfile redirects `/travel-agency` → `/travel-agency/`).
-- `error.html` uses `<base href="/travel-agency/">` so its relative links work when nginx serves it for a 404 under the prefix.
-- No build step. `just travel-agency::image | push | run`.
+- Node 26 (see `.nvmrc`), pnpm. `just travel-agency::dev | build | lint | image | push | run`.
+- Caddy strips `/travel-agency`. Vite `base` and `<BrowserRouter basename>` both use `/travel-agency/`; change them together.
+- nginx falls back to `index.html` for every unknown path; React Router renders the 404. `absolute_redirect off` keeps nginx redirects on the public host.
+- shadcn components live in `src/components/ui/` (generated, add with `pnpm dlx shadcn@latest add <name>`, lint-ignored). Theme tokens (Abad palette, fonts) are in `src/index.css`.
+- Trip data is versioned in `src/data/trips.ts`. Images are on the public bucket `portfolio-jrubin-travel-agency-assets` (uploaded out of band, never committed).
+- `amsterdam-surprise` is unlisted on purpose: no link to it anywhere, `noindex`.
+- The portfolio is not a reference here: it predates this stack and gets its own rewrite.
