@@ -1,0 +1,489 @@
+/* HTML default tags */
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overscroll-behavior: none;
+}
+
+a {
+    text-decoration: none;
+    color: #2D3047;
+}
+
+a:visited {
+    color: #2D3047;
+}
+
+/* Header */
+
+header-component{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    transition: top 0.3s;
+    background-color: rgba(255, 228, 225, 1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    top: 0;
+    height: 10%;
+    width: 100%;
+    transition: top 0.3s;
+    background-color: #F2F2F2;
+}
+
+header.hidden {
+    top: -10%;
+}
+
+
+.header__left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: 3%;
+}
+
+
+.header__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #2D3047;
+    font-weight: bold;
+}
+
+.header__center {
+    font-family: 'Playfair Display SC';
+    font-style: normal;
+    font-weight: 900;
+    font-size: 2vw;
+    /* minimum font-size */
+    line-height: 58%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    justify-content: center;
+}
+
+.header__right{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 3%;
+}
+
+.header__right__trips {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1vw;
+    line-height: 115%;
+    
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.header__left__instagram {
+    margin-right: 20%;
+}
+
+.header__left__instagram img,
+.header__left__pinterest img {
+    width: 4vw;
+    height: 4vw;
+    /* put min width and height but keep the shape squared */
+    min-width: 30px;
+    min-height: 30px;
+}
+
+.content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-top: 12vh;
+    margin-bottom: 2vh;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+
+.title__picture {
+    display: flex;
+    align-items: center;
+}
+
+
+h1{
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 200%;
+    line-height: 55px;
+    /* or 118% */
+
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+#lucie__image {
+    width: 25%;
+    height: 25%;
+}
+
+.title__description{
+    display: flex;
+    flex-direction: column;
+}
+
+.homepage__text {
+    font-family: 'Playfair Display';
+    color: #565050;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 115%;
+    font-size: 24px;
+    display: flex;
+    text-align: start;
+    margin-left: 10%;
+    margin-block: 0 0;
+}
+#enjoy{
+    margin-block: 1em 0;
+    font-size: 50px;
+}
+
+#signature{
+    margin-block: 1em 0;
+}
+
+#description__text{
+    font-size: 130%;
+}
+
+#travel__image {
+    width: 20%;
+    height: 20%;
+    margin-bottom: -25%;
+}
+
+button{
+    width: 170px;
+    height: 48px;
+    background: #1F628E;
+    box-shadow: 0px 6px 0 #0b446a;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Epilogue';
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* on hover the color change */
+    transition: background-color 0.3s;
+}
+
+button:hover{
+    background-color: #2D3047;
+    box-shadow: 0px 6px 0 rgba(0, 0, 0, 1);
+    cursor: pointer;
+}
+
+button:active{
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+button a:visited{
+    color: white;
+}
+
+#travel__button{
+    margin-top: 5%;
+    margin-bottom: 5%;
+    align-self: center;
+}
+
+/* Trips pages */
+
+.trips__title{
+    margin-block: 0 0;
+    align-self: center;
+    font-size: 300%;
+}
+.trips__subtitle{
+    align-self: center;
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 200%;
+    line-height: 144%;
+    display: flex;
+    color: #737373;
+    text-transform: uppercase;
+}
+
+.trips{
+    display: grid;
+    /* adapt the number of columns to the screen size */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 2em;
+}
+
+.trips__polaroid{
+    aspect-ratio: 446/585;
+    border: #2D3047 1px solid;
+    /* shadow Y4 B4 */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25);
+}
+
+.trips__polaroid__image img{
+    width: 88.57%;
+    height: 88.57%;
+    margin-left: 5.71%;
+    margin-top: 5.71%;
+    border: black 1px solid;
+}
+
+.trips__polaroid__text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.trips__polaroid__title{
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-size: 120%;
+}
+
+#trips__polaroid__continent{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-size: 100%;
+    margin-block: 0 0;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+#trips__polaroid__description{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 100%;
+    line-height: 144%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: capitalize;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #2D3047;
+    padding: 3% 3% 0 3%;
+}
+
+.footer__separation__line{
+    width: 100%;
+    height: 1px;
+    background: #2D3047;
+    margin: 0;
+}
+
+/* display the content of footer__content as columns */
+.footer__content{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.footer__continent{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 100%;
+    line-height: 115%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    justify-content: center;
+}
+
+.footer__link{
+    padding-bottom: 10%;
+}
+
+.hamburger__menu{
+    display: none;
+}
+
+#menu__checkbox{
+    display: none;
+}
+
+.hamburger__icon{
+    position: absolute;
+    z-index: 1;
+    top: 5vh;
+    right: 5vw;
+}
+
+.line{
+    width: 9vw;
+    height: 2px;
+    background-color: black;
+    transition: 0.4s;
+    margin: 0;
+    padding: 0;
+    max-width: 40px;
+}
+
+.line0 {
+    transform: translateY(-8px) scaleX(-1);
+    background-color: black;
+}
+
+.line1 {
+    transform: translateY(8px)  scaleX(-1);
+    background-color: black;
+}
+
+input:checked + label .line0 {
+    transform: translateY(1px) rotate(45deg) ;
+    background-color: white;
+    transition: 0.7s;
+}
+
+input:checked + label .line1 {
+    transform: translateY(-1px) rotate(-45deg) ;
+    background-color: white;
+    transition: 0.7s;
+}
+
+.menu__nav {
+    position: fixed; /* change from absolute to fixed */
+    top: 0; /* align to the top */
+    left: 0; /* align to the left */
+    width: 100vw;
+    height: 100vh;
+    /* background-color: #FFE4E1; */
+    /* background-color: rgba(255, 228, 225, 0.8); */
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: saturate(150%) blur(20px);
+    -webkit-backdrop-filter: saturate(150%) blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%); /* add transform property to move it off the screen initially */
+}
+
+input:checked ~ .menu__nav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0); /* move it to the top of the screen when input is checked */
+}
+
+.footer__socials{
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .footer__content{
+        display: none;
+    }
+    .header__right__trips, .header__left{
+        display: none;
+    }
+    
+    .header__center{
+        margin: 5vw;
+        min-height: 10px;
+    }
+
+    .header__text{
+        font-size: 100%;
+    }
+
+    .title__picture{
+        flex-direction: column;
+    }
+
+    .hamburger__menu{
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    #travel__image, #lucie__image{
+        width: 70%;
+        height: 70%;
+    }
+
+    #travel__image{
+        margin-top: 3vh;
+        margin-bottom: 3vh;
+    }
+
+
+    #enjoy{
+        font-size: 220%;
+    }
+
+    .menu__nav__item{
+        font-size: 175%;
+        font-family: 'Montserrat';
+        color: white;
+        text-transform: capitalize;
+        margin: 5vh;
+    }
+
+    .menu__nav__item a, .menu__nav__item a:visited{
+        color: white;
+    }
+
+    .footer__socials{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        justify-content: space-between;
+    }
+
+    .footer__socials__instagram img, .footer__socials__pinterest img {
+        width: min(15vw, 60px);
+        height: min(15vw, 60px);
+    }
+
+}

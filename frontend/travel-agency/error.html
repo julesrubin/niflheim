@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <base href="/">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link href='https://fonts.googleapis.com/css?family=Playfair Display SC' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Playfair Display' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Epilogue' rel='stylesheet'>
+    <style>
+        /* HTML default tags */
+
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overscroll-behavior: none;
+}
+
+a {
+    text-decoration: none;
+    color: #2D3047;
+}
+
+a:visited {
+    color: #2D3047;
+}
+
+/* Header */
+
+header-component{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    transition: top 0.3s;
+    background-color: rgba(255, 228, 225, 1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    top: 0;
+    height: 10%;
+    width: 100%;
+    transition: top 0.3s;
+    background-color: #F2F2F2;
+}
+
+header.hidden {
+    top: -10%;
+}
+
+
+.header__left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: 3%;
+}
+
+
+.header__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #2D3047;
+    font-weight: bold;
+}
+
+.header__center {
+    font-family: 'Playfair Display SC';
+    font-style: normal;
+    font-weight: 900;
+    font-size: 2vw;
+    /* minimum font-size */
+    line-height: 58%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    justify-content: center;
+}
+
+.header__right{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 3%;
+}
+
+.header__right__trips {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1vw;
+    line-height: 115%;
+    
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.header__left__instagram {
+    margin-right: 20%;
+}
+
+.header__left__instagram img,
+.header__left__pinterest img {
+    width: 4vw;
+    height: 4vw;
+    /* put min width and height but keep the shape squared */
+    min-width: 30px;
+    min-height: 30px;
+}
+
+.content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-top: 12vh;
+    margin-bottom: 2vh;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+
+.title__picture {
+    display: flex;
+    align-items: center;
+}
+
+
+h1{
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 200%;
+    line-height: 55px;
+    /* or 118% */
+
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+#lucie__image {
+    width: 25%;
+    height: 25%;
+}
+
+.title__description{
+    display: flex;
+    flex-direction: column;
+}
+
+.homepage__text {
+    font-family: 'Playfair Display';
+    color: #565050;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 115%;
+    font-size: 24px;
+    display: flex;
+    text-align: start;
+    margin-left: 10%;
+    margin-block: 0 0;
+}
+#enjoy{
+    margin-block: 1em 0;
+    font-size: 50px;
+}
+
+#signature{
+    margin-block: 1em 0;
+}
+
+#description__text{
+    font-size: 130%;
+}
+
+#travel__image {
+    width: 20%;
+    height: 20%;
+    margin-bottom: -25%;
+}
+
+button{
+    width: 170px;
+    height: 48px;
+    background: #1F628E;
+    box-shadow: 0px 6px 0 #0b446a;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Epilogue';
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* on hover the color change */
+    transition: background-color 0.3s;
+}
+
+button:hover{
+    background-color: #2D3047;
+    box-shadow: 0px 6px 0 rgba(0, 0, 0, 1);
+    cursor: pointer;
+}
+
+button:active{
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+button a:visited{
+    color: white;
+}
+
+#travel__button{
+    margin-top: 5%;
+    margin-bottom: 5%;
+    align-self: center;
+}
+
+/* Trips pages */
+
+.trips__title{
+    margin-block: 0 0;
+    align-self: center;
+    font-size: 300%;
+}
+.trips__subtitle{
+    align-self: center;
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 200%;
+    line-height: 144%;
+    display: flex;
+    color: #737373;
+    text-transform: uppercase;
+}
+
+.trips{
+    display: grid;
+    /* adapt the number of columns to the screen size */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 2em;
+}
+
+.trips__polaroid{
+    aspect-ratio: 446/585;
+    border: #2D3047 1px solid;
+    /* shadow Y4 B4 */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.25);
+}
+
+.trips__polaroid__image img{
+    width: 88.57%;
+    height: 88.57%;
+    margin-left: 5.71%;
+    margin-top: 5.71%;
+    border: black 1px solid;
+}
+
+.trips__polaroid__text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.trips__polaroid__title{
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-size: 120%;
+}
+
+#trips__polaroid__continent{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-size: 100%;
+    margin-block: 0 0;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+#trips__polaroid__description{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 100%;
+    line-height: 144%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: capitalize;
+}
+
+/* Footer */
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #2D3047;
+    padding: 3% 3% 0 3%;
+}
+
+.footer__separation__line{
+    width: 100%;
+    height: 1px;
+    background: #2D3047;
+    margin: 0;
+}
+
+/* display the content of footer__content as columns */
+.footer__content{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.footer__continent{
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 100%;
+    line-height: 115%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    justify-content: center;
+}
+
+.footer__link{
+    padding-bottom: 10%;
+}
+
+.hamburger__menu{
+    display: none;
+}
+
+#menu__checkbox{
+    display: none;
+}
+
+.hamburger__icon{
+    position: absolute;
+    z-index: 1;
+    top: 5vh;
+    right: 5vw;
+}
+
+.line{
+    width: 9vw;
+    height: 2px;
+    background-color: black;
+    transition: 0.4s;
+    margin: 0;
+    padding: 0;
+    max-width: 40px;
+}
+
+.line0 {
+    transform: translateY(-8px) scaleX(-1);
+    background-color: black;
+}
+
+.line1 {
+    transform: translateY(8px)  scaleX(-1);
+    background-color: black;
+}
+
+input:checked + label .line0 {
+    transform: translateY(1px) rotate(45deg) ;
+    background-color: white;
+    transition: 0.7s;
+}
+
+input:checked + label .line1 {
+    transform: translateY(-1px) rotate(-45deg) ;
+    background-color: white;
+    transition: 0.7s;
+}
+
+.menu__nav {
+    position: fixed; /* change from absolute to fixed */
+    top: 0; /* align to the top */
+    left: 0; /* align to the left */
+    width: 100vw;
+    height: 100vh;
+    /* background-color: #FFE4E1; */
+    /* background-color: rgba(255, 228, 225, 0.8); */
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: saturate(150%) blur(20px);
+    -webkit-backdrop-filter: saturate(150%) blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%); /* add transform property to move it off the screen initially */
+}
+
+input:checked ~ .menu__nav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0); /* move it to the top of the screen when input is checked */
+}
+
+.footer__socials{
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .footer__content{
+        display: none;
+    }
+    .header__right__trips, .header__left{
+        display: none;
+    }
+    
+    .header__center{
+        margin: 5vw;
+        min-height: 10px;
+    }
+
+    .header__text{
+        font-size: 100%;
+    }
+
+    .title__picture{
+        flex-direction: column;
+    }
+
+    .hamburger__menu{
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    #travel__image, #lucie__image{
+        width: 70%;
+        height: 70%;
+    }
+
+    #travel__image{
+        margin-top: 3vh;
+        margin-bottom: 3vh;
+    }
+
+
+    #enjoy{
+        font-size: 220%;
+    }
+
+    .menu__nav__item{
+        font-size: 175%;
+        font-family: 'Montserrat';
+        color: white;
+        text-transform: capitalize;
+        margin: 5vh;
+    }
+
+    .menu__nav__item a, .menu__nav__item a:visited{
+        color: white;
+    }
+
+    .footer__socials{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        justify-content: space-between;
+    }
+
+    .footer__socials__instagram img, .footer__socials__pinterest img {
+        width: min(15vw, 60px);
+        height: min(15vw, 60px);
+    }
+
+}
+
+    </style>
+    <script>
+    let previousScroll = 0;
+    window.onscroll = function () {
+        let currentScroll = window.pageYOffset || document.body.scrollTop;
+        if (previousScroll > currentScroll) {
+            document.querySelector("header").classList.remove("hidden");
+        } else {
+            document.querySelector("header").classList.add("hidden");
+        }
+        previousScroll = currentScroll;
+    };
+    
+    class Header extends HTMLElement {
+        connectedCallback() {
+            this.innerHTML = `
+            <div class="header__left">
+                <div class="header__left__instagram">
+                    <a href="https://www.instagram.com/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812057609453589/image.png" alt="instagram"></a>
+                </div>
+                <div class="header__left__pinterest">
+                    <a href="https://www.pinterest.fr/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812024768057445/image.png" alt="pinterest"></a>
+                </div>
+            </div>
+            <div class="header__center header__text">
+                <a href="index.html">ABAD TRAVEL AGENCY</a>
+            </div>
+            <div class="header__right">
+                <div class="header__right__trips header__text">
+                    <h2>
+                        <a href="trips.html">Voyages</a>
+                    </h2>
+                </div>
+                <div class="hamburger__menu">
+                    <input id="menu__checkbox" type="checkbox">
+                    <label for="menu__checkbox" class="hamburger__icon">
+                        <div class="line line0"></div>
+                        <div class="line line1"></div>
+                    </label>
+                    <label for="menu__checkbox" class="menu__nav">
+                        <div class="menu__nav__item">
+                            <a href="index.html">Accueil</a>
+                        </div>
+                        <div class="menu__nav__item">
+                            <a href="trips.html">Voyages</a>
+                        </div>
+                        <div class="menu__nav__item">
+                            <a href="roadtrips.html">Road Trips</a>
+                        </div>
+                        <div class="menu__nav__item">
+                            <a href="ameriquenord.html">Amérique du Nord</a>
+                        </div>
+                        <div class="menu__nav__item">
+                            <a href="europe.html">Europe</a>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            `;
+        }
+    }
+    
+    customElements.define('header-component', Header);
+    
+    class Footer extends HTMLElement {
+        connectedCallback() {
+            this.innerHTML = `
+            <div class="footer__separation__line" id="footer__separation__line__0"></div>
+            <div class="footer__content">
+                <div class="footer__continent" id="footer__road__trips">
+                    <a href="roadtrips.html" class="footer__link">
+                        <h2 class="road__trips__title">Road Trips</h2>
+                    </a>
+                    <a href="joshuatree.html" class="footer__link">Joshua Tree</a>
+                    <a href="westcoast.html" class="footer__link">Ouest-Americain</a>
+                </div>
+                <div class="footer__continent" id="footer__amerique__nord">
+                    <a href="ameriquenord.html" class="footer__link">
+                        <h2 class="amerique__nord__title">Amérique du Nord</h2>
+                    </a>
+                    <a href="losangeles.html" class="footer__link">Los Angeles</a>
+                    <a href="westcoast.html" class="footer__link">Côte Ouest</a>
+                </div>
+                <div class="footer__continent" id="footer__europe">
+                    <a href="europe.html" class="footer__link">
+                        <h2 class="europe__title">Europe</h2>
+                    </a>
+                    <a href="amsterdam.html" class="footer__link">Amsterdam</a>
+                    <a href="paris.html" class="footer__link">Paris</a>
+    
+                </div>
+            </div>
+            <div class="footer__separation__line" id="footer__separation__line__1"></div>
+            <div class="footer__credit">
+                <p>© 2023 - Lucie/Jules</p>
+            </div>
+            <div class="footer__socials">
+                <div class="footer__socials__instagram">
+                    <a href="https://www.instagram.com/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812057609453589/image.png" alt="instagram"></a>
+                </div>
+                <div class="footer__socials__pinterest">
+                    <a href="https://www.pinterest.fr/"><img src="https://media.discordapp.net/attachments/1070811999606407310/1070812024768057445/image.png" alt="pinterest"></a>
+                </div>
+            </div>
+            `;
+        }
+    }
+    
+    customElements.define('footer-component', Footer);
+    
+    class Polaroid extends HTMLElement {
+        connectedCallback() {
+            this.image = this.getAttribute('image');
+            this.title = this.getAttribute('title');
+            this.description = {
+                continent: this.getAttribute('continent'),
+                duration: this.getAttribute('duration'),
+                budget: this.getAttribute('budget'),
+                who: this.getAttribute('who')
+            }
+            this.innerHTML = `
+                <div class="trips__polaroid">
+                    <div class="trips__polaroid__image">
+                        <img src="${this.image}" alt="${this.title}">
+                    </div>
+                    <div class="trips__polaroid__text">
+                        <h2 class="trips__polaroid__title">${this.title}</h2>
+                        <p id="trips__polaroid__continent">${this.description.continent}</p>
+                        <p id="trips__polaroid__description">
+                            ${this.description.duration}<br>
+                            ${this.description.budget}€<br>
+                            ${this.description.who}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
+    customElements.define('polaroid-component', Polaroid);
+    
+    async function get_trips_data() {
+        return new Promise((resolve, reject) => {
+            let req = new XMLHttpRequest();
+            req.open("GET", "https://api.jsonbin.io/v3/b/63e8db70c0e7653a057553ed/latest", true);
+            req.setRequestHeader("X-Master-Key", "$2b$10$2zNqvPSZGGXMQ/NvnfpVz.PSXT1zs.FlwwfyAiC/M7ptoxLXu0LD2");
+            req.send();
+            req.onreadystatechange = () => {
+                if (req.readyState === XMLHttpRequest.DONE) {
+                    if (req.status === 200) {
+                        resolve(JSON.parse(req.responseText).record.trips);
+                    } else {
+                        reject(req.statusText);
+                    }
+                }
+            };
+        });
+    }
+    
+    async function create_trips_polaroids() {
+        let trips_data = await get_trips_data();
+        const trips = document.getElementById('trips__polaroids');
+        trips_data.forEach(trip => {
+            const polaroid = document.createElement('polaroid-component');
+            polaroid.setAttribute('image', trip.image || 'assets/images/test.jpg');
+            polaroid.setAttribute('title', trip.name || 'title');
+            polaroid.setAttribute('continent', trip.description.continent || 'continent');
+            polaroid.setAttribute('duration', trip.description.duration || 'duration');
+            polaroid.setAttribute('budget', trip.description.budget || 'budget');
+            polaroid.setAttribute('who', trip.description.who || 'who');
+            trips.appendChild(polaroid);
+        });
+    }
+    
+    /*add the polaroids inside the trips div*/
+    window.onload = function () {
+        create_trips_polaroids();
+    }        
+    </script>
+    <title>Trips</title>
+</head>
+<body>
+    <header>
+        <header-component></header-component>
+    </header>
+    <div class="content">
+        <h1 class="trips__title">Error</h1>
+        <h2 class="trips__subtitle">Page not found</h2>
+        <a href="trips.html" id="travel__button">
+            <button >
+                Voyager !
+            </button>
+        </a>
+    </div>
+    <footer>
+        <footer-component></footer-component>
+    </footer>
+</body>
+</html>

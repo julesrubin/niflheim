@@ -1,0 +1,22 @@
+#!/usr/bin/env -S just --justfile
+# Travel Agency static site (nginx)
+
+GCP_PROJECT := "portfolio-jrubin"
+GCP_REGION := "europe-west1"
+ARTIFACT_REGISTRY := "portfolio-jrubin-gcr-niflheim"
+DOCKER_IMAGE := GCP_REGION + "-docker.pkg.dev/" + GCP_PROJECT + "/" + ARTIFACT_REGISTRY + "/travel-agency"
+
+# Build Docker image for GCP Cloud Run
+[group('docker')]
+image:
+    cd {{ source_directory() }} && docker buildx build --platform linux/amd64 -t {{ DOCKER_IMAGE }}:latest .
+
+# Push Docker image to GCP Artifact Registry
+[group('docker')]
+push:
+    docker push {{ DOCKER_IMAGE }}:latest
+
+# Run container locally on http://localhost:8080
+[group('docker')]
+run:
+    docker run --rm -p 8080:8080 {{ DOCKER_IMAGE }}:latest

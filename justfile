@@ -8,6 +8,7 @@ ARTIFACT_REGISTRY := "portfolio-jrubin-gcr-niflheim"
 
 # Import service justfiles with namespaces
 mod portfolio 'frontend/portfolio/justfile'
+mod travel-agency 'frontend/travel-agency/justfile'
 mod api 'backend/api/justfile'
 mod proxy 'backend/proxy/justfile'
 mod infra 'gcp/justfile'
@@ -25,6 +26,7 @@ help:
     @echo ""
     @echo "Available command groups:"
     @echo "  - portfolio::*  Frontend portfolio commands"
+    @echo "  - travel-agency::*  Static travel-agency site commands"
     @echo "  - api::*        Backend API commands"
     @echo "  - proxy::*      Proxy service commands"
     @echo "  - infra::*      Infrastructure (Terraform) commands"
@@ -37,6 +39,7 @@ help:
 build-all-images:
     @echo "Building all Docker images..."
     cd {{ source_directory() }} && just portfolio::image
+    cd {{ source_directory() }} && just travel-agency::image
     cd {{ source_directory() }} && just api::image
     cd {{ source_directory() }} && just proxy::image
 
@@ -45,6 +48,7 @@ build-all-images:
 push-all-images:
     @echo "Pushing all Docker images..."
     cd {{ source_directory() }} && just portfolio::push
+    cd {{ source_directory() }} && just travel-agency::push
     cd {{ source_directory() }} && just api::push
     cd {{ source_directory() }} && just proxy::push
 
@@ -62,6 +66,7 @@ tf-init-all:
     @echo "Initializing all Terraform services..."
     cd {{ source_directory() }} && just infra::init
     cd {{ source_directory() }} && just infra::init portfolio
+    cd {{ source_directory() }} && just infra::init travel-agency
     cd {{ source_directory() }} && just infra::init api
     cd {{ source_directory() }} && just infra::init proxy
 
@@ -71,6 +76,7 @@ tf-plan-all:
     @echo "Planning all Terraform services..."
     cd {{ source_directory() }} && just infra::plan
     cd {{ source_directory() }} && just infra::plan portfolio
+    cd {{ source_directory() }} && just infra::plan travel-agency
     cd {{ source_directory() }} && just infra::plan api
     cd {{ source_directory() }} && just infra::plan proxy
 
