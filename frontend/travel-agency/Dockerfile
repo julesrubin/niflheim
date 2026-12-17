@@ -1,9 +1,12 @@
 ### STAGE 1: Build ###
-FROM node:26-alpine AS build
+# The build stage only emits static files, so it runs on the native platform:
+# no slow QEMU emulation, which also crashes Node (libuv io_uring assertion).
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 
 WORKDIR /app
 
-RUN corepack enable
+# Node 25+ no longer bundles corepack, so pnpm is installed explicitly.
+RUN npm install -g pnpm@11.9.0
 
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
