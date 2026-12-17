@@ -90,3 +90,27 @@
         @apply bg-background text-foreground antialiased;
     }
 }
+
+@layer base {
+    /* One visible focus style for every interactive element. */
+    :where(a, button, [role="tab"], summary):focus-visible {
+        outline: 2px solid var(--color-ocean);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
