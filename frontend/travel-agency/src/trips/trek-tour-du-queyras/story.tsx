@@ -1,9 +1,43 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 
 import { photo } from "@/lib/photos"
 import { cn } from "@/lib/utils"
 import type { StoryProps } from "@/trips/registry"
 import { DAYS, RIDGE, type Shot } from "./days"
+
+// MapLibre is heavy: its chunk loads only once the map block nears the viewport.
+const TrekMap = lazy(() => import("./trek-map"))
+
+function MapBlock() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "300px" },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className="mt-8 min-h-104 sm:min-h-136">
+      {near && (
+        <Suspense fallback={<div className="h-104 animate-pulse rounded-lg bg-navy/10 sm:h-136" />}>
+          <TrekMap />
+        </Suspense>
+      )}
+    </div>
+  )
+}
 
 const SLUG = "trek-tour-du-queyras"
 const TILTS = ["-rotate-1", "rotate-1"]
@@ -124,6 +158,8 @@ export default function Story(_props: StoryProps) {
         Neuf jours à pied dans le Queyras, tout sur le dos. Le profil ci-dessous est de fantaisie : seul le dénivelé
         ressenti est garanti.
       </p>
+
+      <MapBlock />
 
       <div className="mt-8">
         <Ridge active={active} />
