@@ -1,10 +1,10 @@
-import { REGIONS, type Region, type Trip } from "@/data/trips"
+import { REGIONS, TRIPS, type Region, type Trip } from "@/data/trips"
 
 export type TripFilter = "all" | "road-trips" | Region
 
 export const FILTERS: { value: TripFilter; label: string }[] = [
-  { value: "all", label: "Toutes" },
-  { value: "road-trips", label: "Road Trips" },
+  { value: "all", label: "Tous" },
+  { value: "road-trips", label: "Road trips" },
   ...(Object.entries(REGIONS) as [Region, string][]).map(([value, label]) => ({ value, label })),
 ]
 
@@ -19,3 +19,5 @@ export function applyFilter(trips: Trip[], filter: TripFilter): Trip[] {
 }
 
 export const filterHref = (filter: TripFilter) => (filter === "all" ? "/trips" : `/trips?filtre=${filter}`)
+
+export const filterCount = (filter: TripFilter) => applyFilter(TRIPS, filter).length

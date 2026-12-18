@@ -1,40 +1,62 @@
 import { Link } from "react-router"
 
-import { Separator } from "@/components/ui/separator"
-import { REGIONS, TRIPS, type Trip } from "@/data/trips"
+import { REGIONS, TRIPS, type Region, type Trip } from "@/data/trips"
 import { filterHref, type TripFilter } from "@/lib/filters"
-import { Socials } from "./socials"
+import { Container } from "./container"
 
+// Each trip appears once: road trips get their own column, regions list the rest.
 const COLUMNS: { filter: TripFilter; title: string; trips: Trip[] }[] = [
-  { filter: "road-trips", title: "Road Trips", trips: TRIPS.filter((t) => t.roadTrip) },
-  ...(Object.entries(REGIONS) as [TripFilter, string][]).map(([filter, title]) => ({
-    filter,
+  { filter: "road-trips", title: "Road trips", trips: TRIPS.filter((t) => t.roadTrip) },
+  ...(Object.entries(REGIONS) as [Region, string][]).map(([region, title]) => ({
+    filter: region,
     title,
-    trips: TRIPS.filter((t) => t.region === filter),
+    trips: TRIPS.filter((t) => t.region === region && !t.roadTrip),
   })),
 ]
 
+const YEAR = new Date().getFullYear()
+
 export function SiteFooter() {
   return (
-    <footer className="px-[3%] pt-[3%] pb-6 text-navy">
-      <Separator className="bg-navy" />
-      <div className="hidden grid-cols-3 py-10 md:grid">
-        {COLUMNS.map((col) => (
-          <div key={col.filter} className="flex flex-col items-center gap-4 text-center tracking-[0.2em] uppercase">
-            <Link to={filterHref(col.filter)} className="font-sans text-xl font-semibold hover:underline">
-              {col.title}
-            </Link>
-            {col.trips.map((trip) => (
-              <Link key={trip.slug} to={`/trips/${trip.slug}`} className="text-sm font-medium hover:underline">
-                {trip.name.replace(/^Road trip : /, "")}
+    <footer className="border-t border-navy/15 bg-blush/40 text-navy">
+      <Container className="grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-8">
+        <div className="max-w-xs">
+          <Link to="/" className="font-brand text-lg font-black tracking-[0.2em]">
+            ABAD TRAVEL AGENCY
+          </Link>
+          <p className="mt-3 font-serif text-base text-ink">
+            Nos voyages entre amis, avec le budget de chacun, pour vous aider à organiser le vôtre.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-3">
+          {COLUMNS.map((col) => (
+            <nav key={col.filter} aria-label={col.title}>
+              <Link
+                to={filterHref(col.filter)}
+                className="text-xs font-semibold tracking-[0.2em] uppercase transition-colors hover:text-ocean"
+              >
+                {col.title}
               </Link>
-            ))}
-          </div>
-        ))}
+              <ul className="mt-4 space-y-2.5">
+                {col.trips.map((trip) => (
+                  <li key={trip.slug}>
+                    <Link to={`/trips/${trip.slug}`} className="text-sm text-ink transition-colors hover:text-ocean">
+                      {trip.name.replace(/^Road trip : /, "")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </Container>
+
+      <div className="border-t border-navy/10">
+        <Container className="py-5 text-center text-xs text-stone">
+          © {YEAR} Lucie &amp; Jules
+        </Container>
       </div>
-      <Separator className="hidden bg-navy md:block" />
-      <p className="mt-4 text-center text-sm">© 2023 - Lucie/Jules</p>
-      <Socials className="mt-4 justify-center gap-8 md:hidden" iconClassName="size-[min(15vw,60px)]" />
     </footer>
   )
 }

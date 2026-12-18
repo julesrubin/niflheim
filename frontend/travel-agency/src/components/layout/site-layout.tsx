@@ -12,12 +12,18 @@ export function SiteLayout() {
   }, [pathname])
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#contenu"
+        className="sr-only z-50 rounded-md bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Aller au contenu
+      </a>
       <SiteHeader />
-      <main className="flex flex-col px-[3%] pt-[calc(4rem+2vh)] pb-[2vh] md:pt-[12vh]">
+      <main id="contenu" tabIndex={-1} className="flex-1 pt-16 outline-none lg:pt-20">
         <Outlet />
       </main>
       <SiteFooter />
-    </>
+    </div>
   )
 }
