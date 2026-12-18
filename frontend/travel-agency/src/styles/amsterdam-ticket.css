@@ -1,0 +1,96 @@
+/* Boarding pass tucked behind a polaroid (its wrapper is the stacking context,
+   so the ticket stays behind its own photo but above neighbouring ones).
+   Below lg it peeks under the photo; lg+ it peeks on the photo's right edge.
+   Hover/focus/tap slides it out. */
+.peek-ticket {
+  --x: 0;
+  --y: 0.75rem;
+  --r: -4deg;
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 1.5rem;
+  display: flex;
+  width: 10rem;
+  height: 4.5rem;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 4px rgba(45, 48, 71, 0.25));
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.peek-ticket[data-out="true"] {
+  --y: 3.5rem;
+}
+
+@media (min-width: 64rem) {
+  .peek-ticket {
+    --x: 1rem;
+    --y: 0;
+    --r: 6deg;
+    top: 33%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+
+  .peek-ticket[data-out="true"] {
+    --x: 9.5rem;
+    --y: 0;
+  }
+}
+
+.peek-ticket__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0 0.75rem;
+  border-radius: 6px 0 0 6px;
+  background: var(--color-paper);
+  border: 1px solid rgba(45, 48, 71, 0.5);
+  border-right: 0;
+  text-align: left;
+}
+
+.peek-ticket__stub {
+  display: flex;
+  width: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border-radius: 0 6px 6px 0;
+  background: var(--color-ocean);
+  /* Perforation between main part and stub. */
+  border-left: 2px dashed rgba(255, 255, 255, 0.7);
+  color: white;
+}
+
+.peek-ticket__label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.peek-ticket__route {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.peek-ticket__code {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek-ticket {
+    transition: none;
+  }
+}

@@ -2,15 +2,18 @@ import { Link, useSearchParams } from "react-router"
 
 import { Container } from "@/components/layout/container"
 import { PageHeading } from "@/components/page-heading"
+import { SurpriseCard } from "@/components/trips/surprise-card"
 import { TripGrid } from "@/components/trips/trip-grid"
 import { Button } from "@/components/ui/button"
 import { TRIPS } from "@/data/trips"
 import { applyFilter, filterCount, filterHref, FILTERS, parseFilter } from "@/lib/filters"
+import { useSurpriseFound } from "@/lib/surprise"
 import { cn } from "@/lib/utils"
 
 export function TripsPage() {
   const filter = parseFilter(useSearchParams()[0].get("filtre"))
   const trips = applyFilter(TRIPS, filter)
+  const surpriseFound = useSurpriseFound()
   const label = FILTERS.find((f) => f.value === filter)?.label
 
   return (
@@ -50,7 +53,7 @@ export function TripsPage() {
 
       <div className="mt-12">
         {trips.length > 0 ? (
-          <TripGrid trips={trips} />
+          <TripGrid trips={trips} leading={surpriseFound && filter === "all" ? <SurpriseCard /> : undefined} />
         ) : (
           <div className="flex flex-col items-center gap-6 py-16 text-center">
             <p className="font-serif text-xl text-ink">Pas encore de voyage dans cette catégorie.</p>

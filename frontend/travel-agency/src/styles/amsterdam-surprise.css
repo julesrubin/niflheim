@@ -120,6 +120,8 @@
     text-align: center;
     font-size: 1.6rem;
     position: relative;
+    /* The 🚗 glyph faces left; flip it so it drives from LIL towards AMS. */
+    transform: scaleX(-1);
 }
 
 .ticket__car::before,
