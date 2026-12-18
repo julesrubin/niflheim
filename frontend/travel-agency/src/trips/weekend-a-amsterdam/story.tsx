@@ -1,5 +1,6 @@
 import { Tabs } from "radix-ui"
 
+import { AmsterdamTicket } from "@/components/trips/amsterdam-ticket"
 import { photo } from "@/lib/photos"
 import { cn } from "@/lib/utils"
 import type { StoryProps } from "@/trips/registry"
@@ -10,26 +11,28 @@ const TILTS = ["-rotate-1", "rotate-1", "rotate-[0.5deg]", "-rotate-[0.5deg]"]
 
 function Polaroid({ shot, index, first }: { shot: Shot; index: number; first: boolean }) {
   return (
-    <figure
-      className={cn(
-        "border border-navy/80 bg-white p-3 pb-4 shadow-[0_14px_28px_rgba(45,48,71,0.18)]",
-        TILTS[index % TILTS.length],
-        shot.landscape && "sm:col-span-2",
-      )}
-    >
-      <img
-        src={photo(SLUG, shot.file)}
-        alt={shot.alt}
-        width={shot.landscape ? 1600 : 1200}
-        height={shot.landscape ? 1200 : 1600}
-        loading={first ? "eager" : "lazy"}
+    <div className={cn("relative", shot.ticket && "z-20", shot.landscape && "sm:col-span-2")}>
+      {shot.ticket && <AmsterdamTicket />}
+      <figure
         className={cn(
-          "w-full object-cover",
-          shot.landscape ? "mx-auto aspect-4/3 max-w-md" : "aspect-3/4",
+          "relative z-10 border border-navy/80 bg-white p-3 pb-4 shadow-[0_14px_28px_rgba(45,48,71,0.18)]",
+          TILTS[index % TILTS.length],
         )}
-      />
-      <figcaption className="mt-4 font-serif text-base text-ink italic">{shot.caption}</figcaption>
-    </figure>
+      >
+        <img
+          src={photo(SLUG, shot.file)}
+          alt={shot.alt}
+          width={shot.landscape ? 1600 : 1200}
+          height={shot.landscape ? 1200 : 1600}
+          loading={first ? "eager" : "lazy"}
+          className={cn(
+            "w-full object-cover",
+            shot.landscape ? "mx-auto aspect-4/3 max-w-md" : "aspect-3/4",
+          )}
+        />
+        <figcaption className="mt-4 font-serif text-base text-ink italic">{shot.caption}</figcaption>
+      </figure>
+    </div>
   )
 }
 

@@ -3,6 +3,8 @@ export type Shot = {
   alt: string
   caption: string
   landscape?: boolean
+  /** Hides the boarding-pass easter egg behind this photo. */
+  ticket?: boolean
 }
 
 export type Day = {
@@ -48,6 +50,7 @@ export const DAYS: Day[] = [
         file: "20221112_211234_IMG_3792.webp",
         alt: "Selfie au grand-angle d'un homme moustachu aux sourcils levés, dans un restaurant.",
         caption: "Huit secondes plus tard, les sourcils ont pris la parole.",
+        ticket: true,
       },
       {
         file: "20221112_211254_IMG_3794.webp",
