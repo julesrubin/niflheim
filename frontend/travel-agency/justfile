@@ -5,6 +5,8 @@ GCP_PROJECT := "portfolio-jrubin"
 GCP_REGION := "europe-west1"
 ARTIFACT_REGISTRY := "portfolio-jrubin-gcr-niflheim"
 DOCKER_IMAGE := GCP_REGION + "-docker.pkg.dev/" + GCP_PROJECT + "/" + ARTIFACT_REGISTRY + "/travel-agency"
+# Native platform for the Node build stage (see Dockerfile), so it is not emulated.
+BUILD_PLATFORM := "linux/" + if arch() == "aarch64" { "arm64" } else { "amd64" }
 
 # Install dependencies
 [group('dev')]
@@ -29,7 +31,7 @@ lint:
 # Build Docker image for GCP Cloud Run
 [group('docker')]
 image:
-    cd {{ source_directory() }} && docker buildx build --platform linux/amd64 -t {{ DOCKER_IMAGE }}:latest .
+    cd {{ source_directory() }} && docker buildx build --platform linux/amd64 --build-arg BUILDPLATFORM={{ BUILD_PLATFORM }} -t {{ DOCKER_IMAGE }}:latest .
 
 # Push Docker image to GCP Artifact Registry
 [group('docker')]

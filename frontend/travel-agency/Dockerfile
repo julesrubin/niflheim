@@ -1,3 +1,8 @@
+# The classic builder used by Cloud Build (gcr.io/cloud-builders/docker) does not
+# set BUILDPLATFORM, so default to its native platform. This default also wins
+# over BuildKit's automatic value: `just image` passes the local platform.
+ARG BUILDPLATFORM=linux/amd64
+
 ### STAGE 1: Build ###
 # The build stage only emits static files, so it runs on the native platform:
 # no slow QEMU emulation, which also crashes Node (libuv io_uring assertion).
