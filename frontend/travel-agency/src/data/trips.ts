@@ -1,4 +1,4 @@
-const ASSETS = "https://storage.googleapis.com/portfolio-jrubin-travel-agency-assets"
+import { ASSETS, photo } from "@/lib/photos"
 
 export type Region = "europe" | "amerique-du-nord"
 
@@ -20,8 +20,15 @@ export const REGIONS: Record<Region, string> = {
   europe: "Europe",
 }
 
-// Migrated from the jsonbin "trips-data" bin, which the static site fetched at load time.
-export const TRIPS: Trip[] = [
+const covers = import.meta.glob<{ cover?: string }>("../trips/*/meta.ts", { eager: true })
+
+/** Europe trip without a recorded budget (budgets are left out on purpose for the newer trips). */
+function trip(slug: string, name: string, duration: string, who: string): Trip {
+  return { slug, name, region: "europe", roadTrip: false, duration, budget: null, who }
+}
+
+// The first six were migrated from the jsonbin "trips-data" bin, which the static site fetched at load time.
+const BASE_TRIPS: Trip[] = [
   {
     slug: "weekend-a-amsterdam",
     name: "Weekend à Amsterdam",
@@ -29,7 +36,7 @@ export const TRIPS: Trip[] = [
     roadTrip: false,
     duration: "3 jours 2 nuits",
     budget: 300,
-    who: "Entre amis, 5 personnes",
+    who: "Entre amis",
     image: `${ASSETS}/amsterdam-sint-nicolaas-church-canal.webp`,
   },
   {
@@ -57,7 +64,7 @@ export const TRIPS: Trip[] = [
     roadTrip: true,
     duration: "3 jours 2 nuits",
     budget: 300,
-    who: "Entre amis, 9 personnes",
+    who: "Entre amis",
     image: `${ASSETS}/us-west-red-rock-cliffs-road.webp`,
   },
   {
@@ -80,7 +87,20 @@ export const TRIPS: Trip[] = [
     who: "En couple, 2 personnes",
     image: `${ASSETS}/paris-sacre-coeur.webp`,
   },
+  trip("venise", "Venise", "3 jours 2 nuits", "En couple"),
+  trip("europa-park", "Europa-Park", "2 jours 1 nuit", "Entre copains"),
+  trip("la-haye", "La Haye et la côte néerlandaise", "3 jours 2 nuits", "En couple"),
+  trip("franche-comte", "Franche-Comté", "4 jours 3 nuits", "En famille"),
+  trip("le-portel", "Le Portel", "3 jours 2 nuits", "Entre copains"),
+  trip("londres", "Londres", "5 jours 4 nuits", "En couple"),
+  trip("bordeaux", "Bordeaux", "3 jours 2 nuits", "En couple"),
 ]
+
+export const TRIPS: Trip[] = BASE_TRIPS.map((t) => {
+  // A story may set its cover in `src/trips/<slug>/meta.ts` (`export const cover = "file.webp"`).
+  const cover = covers[`../trips/${t.slug}/meta.ts`]?.cover
+  return cover ? { ...t, image: photo(t.slug, cover) } : t
+})
 
 export function findTrip(slug: string | undefined): Trip | undefined {
   return TRIPS.find((trip) => trip.slug === slug)
