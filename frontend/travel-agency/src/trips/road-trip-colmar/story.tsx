@@ -104,7 +104,19 @@ const STAGES: Stage[] = [
         file: "20241110_130159_IMG_3899.webp",
         time: "13 h 01",
         alt: "Maison Pfister, tourelle et balcons en bois, une étoile lumineuse accrochée au-dessus",
-        caption: "Centre historique, décorations de Noël déjà en place. Fin de l'étape.",
+        caption: "Centre historique, décorations de Noël déjà en place.",
+      },
+      {
+        file: "20241110_162347_IMG_3933.webp",
+        time: "16 h 23",
+        alt: "Vue plongeante sur une boutique de Noël qui reconstitue une rue alsacienne, enseigne « Au Bon Café »",
+        caption: "Noël en novembre : la boutique avait de l'avance sur nous.",
+      },
+      {
+        file: "20241110_181243_IMG_6503.webp",
+        time: "18 h 12",
+        alt: "Chœur gothique d'une église éclairé de jaune, la silhouette floue d'un passant au premier plan",
+        caption: "Une église, 18 h 12 : tout est doré, sauf le passant, flou.",
       },
     ],
   },
@@ -115,8 +127,38 @@ const STAGES: Stage[] = [
     title: "Haut-Kœnigsbourg",
     chrono: "Chrono : une colline, un château, des Vosges",
     tulips: ["right", "straight", "left"],
-    checkpoints: [],
-    note: "Château du Haut-Kœnigsbourg, route des Vosges, Lièpvre au retour. Aucune photo retenue pour cette étape : l'organisation soupçonne qu'on regardait le paysage.",
+    checkpoints: [
+      {
+        file: "20241111_105146_IMG_3953.webp",
+        time: "10 h 51",
+        alt: "Cour intérieure du château du Haut-Kœnigsbourg vue d'en bas : tours en grès rose, toits de tuiles et gros rocher",
+        caption: "Grès rose, tours, rocher : le château n'a pas fait semblant.",
+      },
+      {
+        file: "20241111_110938_IMG_3969.webp",
+        time: "11 h 09",
+        alt: "Escalier à vis en pierre ; un homme photographie à travers les colonnes avec son téléphone",
+        caption: "Escalier à vis : le copilote se cache derrière un pilier pour la photo.",
+      },
+      {
+        file: "20241111_112201_IMG_3987.webp",
+        time: "11 h 22",
+        alt: "Portrait d'un homme qui lève les yeux, devant un rempart de grès rose",
+        caption: "Le copilote inspecte les remparts. Verdict : solides.",
+      },
+      {
+        file: "20241111_112324_IMG_6534.webp",
+        time: "11 h 23",
+        alt: "Mer de nuages sous un ciel moutonné, soleil voilé, cimes d'arbres au premier plan",
+        caption: "Au-dessus des nuages. En bas, quelqu'un cherche encore le parking.",
+      },
+      {
+        file: "20241111_121528_IMG_6552.webp",
+        time: "12 h 15",
+        alt: "Route sinueuse dans la brume entre des arbres d'automne",
+        caption: "Retour dans la brume. Le road-book dit « tout droit », la route non.",
+      },
+    ],
   },
 ]
 
