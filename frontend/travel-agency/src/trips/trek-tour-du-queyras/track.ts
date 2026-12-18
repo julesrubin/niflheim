@@ -1,4 +1,4 @@
-// Tour du Queyras, 9 stages. Source: the Komoot loop (about 107 km), simplified (Douglas-Peucker, 12 m)
+// Tour du Queyras, 7 stages. Source: the Komoot loop (about 107 km), simplified (Douglas-Peucker, 12 m)
 // from ~4900 to 1069 points. Each point is [lng, lat, altitude in m].
 export type TrackPoint = [lng: number, lat: number, alt: number]
 
@@ -1074,6 +1074,16 @@ export const TRACK: TrackPoint[] = [
   [6.77816, 44.66845, 1647],
 ]
 
-// Index in TRACK where each stage starts. Stage n spans STAGE_STARTS[n-1] to STAGE_STARTS[n].
-// Stages are cut on equal distance, so they are approximate (real overnight stops are not recorded).
-export const STAGE_STARTS: number[] = [0, 141, 238, 335, 455, 574, 672, 792, 924, 1068]
+// Overnight stops, in order. `index` is the TRACK point nearest to the village (the end of that day's stage).
+export const NIGHTS = [
+  { name: "Saint-Véran", index: 141 },
+  { name: "La Monta", index: 339 },
+  { name: "Abriès", index: 484 },
+  { name: "Les Fonts de Cervières", index: 614 },
+  { name: "Arvieux", index: 780 },
+  { name: "Chalets de Bramousse", index: 992 },
+  { name: "Ceillac", index: 1068 },
+]
+
+// Stage n spans STAGE_STARTS[n-1] to STAGE_STARTS[n]: it ends at night n.
+export const STAGE_STARTS: number[] = [0, ...NIGHTS.map((n) => n.index)]

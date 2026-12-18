@@ -16,7 +16,7 @@ export const THREAD: Day[] = [
     messages: [
       {
         time: "22:42",
-        text: "Madrid de nuit, première carte postale. Wish you were here (à ton open space).",
+        text: "Madrid de nuit, première carte postale. Madrid VI : ça sort bientôt.",
         img: { file: "20261111_224248_IMG_9649.webp", w: 1600, h: 1200, alt: "Une avenue de Madrid de nuit, guirlandes lumineuses et grands écrans sur les façades" },
         reply: { time: "22:50", text: "Bien arrivé ? Envoie-moi tout." },
       },
@@ -34,13 +34,13 @@ export const THREAD: Day[] = [
       },
       {
         time: "15:33",
-        text: "Une coupe, étiquette « Londres 2024 ». Je n'y suis pour rien.",
+        text: "Une coupe, étiquette « Londres 2024 ». C'est Zidane qui l'a gagnée. Je le dis pour les archives.",
         img: { file: "20261112_153308_IMG_9657.webp", w: 1200, h: 1600, alt: "Un trophée de coupe d'Europe sur son socle lumineux, derrière une vitre" },
         reply: { time: "15:40", text: "Tu n'as pas touché, hein ?" },
       },
       {
         time: "16:11",
-        text: "Pièce à conviction : moi, au bord du terrain, seul sur le banc de touche.",
+        text: "Moi, au bord du terrain. J'aurais pu être sur la pelouse, mais mes ligaments croisés en ont décidé autrement.",
         img: { file: "20261112_161140_IMG_9673.webp", w: 1200, h: 1600, alt: "Jules debout devant des sièges, au bord de la pelouse du stade, sous le toit" },
         reply: { time: "16:12", text: "Tu as l'air très content." },
       },
@@ -52,7 +52,7 @@ export const THREAD: Day[] = [
     messages: [
       {
         time: "09:17",
-        text: "Pièce à conviction n°2 : le petit-déjeuner. Bacon, œufs, zéro légume, zéro regret.",
+        text: "Petit-déjeuner : bacon, œufs, saucisses. Zéro fruit, zéro regret.",
         img: { file: "20261113_091750_IMG_9678.webp", w: 1200, h: 1600, alt: "Assiette de petit-déjeuner avec œufs brouillés, saucisses et tranches de bacon" },
         reply: { time: "09:30", text: "Et un fruit ? Un seul ?" },
       },
@@ -82,7 +82,7 @@ export const THREAD: Day[] = [
     messages: [
       {
         time: "10:50",
-        text: "Apparition de Lucie, week-end enfin ouvert. Pluie incluse, bonnet inclus.",
+        text: "Apparition de Lucie, week-end enfin ouvert. Pluie incluse, parapluies inclus.",
         img: { file: "20261114_105041_IMG_9717.webp", w: 1200, h: 1600, alt: "Selfie de Jules et Lucie sous la pluie, capuche et casquette, devant un grand bâtiment à colonnes" },
         reply: { time: "10:51", text: "Enfin !" },
       },
@@ -90,7 +90,7 @@ export const THREAD: Day[] = [
         time: "18:43",
         text: "Madrid depuis le hublot. Le flou au milieu, c'est mon reflet.",
         img: { file: "20261114_184351_IMG_9720.webp", w: 1200, h: 1600, alt: "Vue nocturne d'une ville depuis un hublot d'avion, avec un reflet flou au premier plan" },
-        reply: { time: "18:44", text: "On se raconte tout ce soir." },
+        reply: { time: "18:44", text: "Bon vol ! Dis-moi quand tu atterris." },
       },
     ],
   },

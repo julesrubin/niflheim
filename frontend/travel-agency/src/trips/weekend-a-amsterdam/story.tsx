@@ -79,9 +79,6 @@ export default function Story(_props: StoryProps) {
 
       <p className="mt-12 border-t border-navy/15 pt-6 text-right font-serif text-ink">
         Verdict de l'agence : cinq copains, zéro canal en photo, des souvenirs impeccables.
-        <span className="mt-1 block text-sm text-stone italic">
-          Le gardien officiel des nez en gros plan
-        </span>
       </p>
     </div>
   )

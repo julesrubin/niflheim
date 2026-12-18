@@ -125,7 +125,7 @@ export const DAYS: Day[] = [
       {
         file: "20260715_191421_IMG_0970.webp",
         alt: "Ciel orange et mauve au-dessus d'une colline boisée, vu depuis une terrasse en béton.",
-        caption: "Coucher de soleil depuis une terrasse en béton. Le luxe, version fin de trek.",
+        caption: "Coucher de soleil depuis Risoul. Le luxe, version fin de trek.",
       },
     ],
   },

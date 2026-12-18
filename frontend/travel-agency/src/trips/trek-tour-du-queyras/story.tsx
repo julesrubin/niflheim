@@ -4,6 +4,7 @@ import { photo } from "@/lib/photos"
 import { cn } from "@/lib/utils"
 import type { StoryProps } from "@/trips/registry"
 import { DAYS, RIDGE, type Shot } from "./days"
+import { NIGHTS } from "./track"
 
 // MapLibre is heavy: its chunk loads only once the map block nears the viewport.
 const TrekMap = lazy(() => import("./trek-map"))
@@ -155,8 +156,8 @@ export default function Story(_props: StoryProps) {
   return (
     <div className="mt-8">
       <p className="max-w-xl font-serif text-lg text-ink italic">
-        Neuf jours à pied dans le Queyras, tout sur le dos. Le profil ci-dessous est de fantaisie : seul le dénivelé
-        ressenti est garanti.
+        Sept jours à pied dans le Queyras, tout sur le dos, puis un repos bien mérité à Risoul. La carte suit la vraie
+        trace ; le profil en dessous est de fantaisie : seul le dénivelé ressenti est garanti.
       </p>
 
       <MapBlock />
@@ -172,11 +173,15 @@ export default function Story(_props: StoryProps) {
                   aria-hidden
                   className="-rotate-3 rounded-sm border-2 border-ocean px-2 py-0.5 font-sans text-xs font-bold tracking-[0.2em] text-ocean uppercase"
                 >
-                  Étape {day.n}
+                  {day.n <= NIGHTS.length ? `Étape ${day.n}` : "Après la boucle"}
                 </span>
                 <span className="font-serif text-2xl text-navy">
                   <span className="sr-only">Jour {day.n}, </span>
                   {day.date}
+                  {day.n <= NIGHTS.length && (
+                    <span className="text-base text-stone italic"> · nuit à {NIGHTS[day.n - 1].name}</span>
+                  )}
+                  {day.n === 9 && <span className="text-base text-stone italic"> · Risoul</span>}
                 </span>
               </h2>
 
@@ -200,7 +205,7 @@ export default function Story(_props: StoryProps) {
       </div>
 
       <p className="mt-16 border-t border-navy/15 pt-6 text-right font-serif text-ink">
-        Neuf jours, deux sacs, une seule direction : devant.
+        Sept jours de marche, deux sacs, une seule direction : devant.
         <span className="mt-1 block text-sm text-stone italic">Le sherpa à chapeau mou (promu par lui-même)</span>
       </p>
     </div>

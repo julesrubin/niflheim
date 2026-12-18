@@ -94,7 +94,7 @@ export const DAYS: Day[] = [
         file: "20240511_143910_IMG_0990.webp",
         time: [14, 39],
         alt: "Vue sous l'eau dans un aquarium, lumière bleue et silhouette d'un animal marin.",
-        caption: "Boulogne-sur-Mer : pour une fois, on regarde la mer de dessous.",
+        caption: "Nausicaá, à Boulogne-sur-Mer : pour une fois, on regarde la mer de dessous.",
       },
     ],
   },

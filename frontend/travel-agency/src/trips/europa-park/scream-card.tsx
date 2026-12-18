@@ -63,7 +63,7 @@ export function ScreamCard({ src, alt, caption, when, score, index, priority }: 
         <button
           type="button"
           onClick={replay}
-          aria-label={`Screamomètre : ${score} sur 5, ${level}. Rejouer l'animation`}
+          aria-label={`Frayeur : ${score} sur 5, ${level}. Rejouer l'animation`}
           className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
         >
           <span aria-hidden className="flex flex-1 gap-1">

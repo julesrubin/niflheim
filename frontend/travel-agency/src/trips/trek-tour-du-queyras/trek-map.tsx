@@ -2,20 +2,83 @@ import * as maplibregl from "maplibre-gl"
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
+import { Moon, Sun } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
 import { DAYS } from "./days"
-import { STAGE_STARTS, TRACK, type TrackPoint } from "./track"
+import { NIGHTS, STAGE_STARTS, TRACK, type TrackPoint } from "./track"
 
 maplibregl.setWorkerUrl(workerUrl)
 
-// 3D "golden hour" map of the loop. No API key: OpenFreeMap vector tiles + Mapterhorn terrain.
+// 3D map of the loop, styled after the GTA VI minimap: neutral greys, the route is the only colour,
+// with a day and a night variant. No API key: OpenFreeMap vector tiles + Mapterhorn terrain.
 
-const PINK = "#ff4f8b"
-const GOLD = "#ffd166"
-const SAND = "#fff3d6"
+const PINK = "#ff4d94"
+const ROSE = "#d4156a"
 const FLY_SECONDS = 110
+
+type Theme = "day" | "night"
+
+const THEMES = {
+  day: {
+    ground: "#e6e7ea",
+    bands: ["#eeeff1", "#e4e5e8", "#dadbdf", "#d0d2d6", "#c6c8cd"],
+    shadow: "#7d818c",
+    highlight: "#ffffff",
+    hillshade: 0.22,
+    water: "#c5d4e0",
+    road: "#ffffff",
+    trail: "#ffffff",
+    town: "#f6f6f8",
+    text: "#5d616b",
+    halo: "#ffffff",
+    casing: "#ffffff",
+    sky: "#f4f5f7",
+    horizon: "#eceef2",
+    fog: "#e6e7ea",
+  },
+  night: {
+    ground: "#1b1d23",
+    bands: ["#23252c", "#292c34", "#2f323b", "#363944", "#3d414d"],
+    shadow: "#08090c",
+    highlight: "#6a6f80",
+    hillshade: 0.3,
+    water: "#2a3547",
+    road: "#5b5f6c",
+    trail: "#6a6f7c",
+    town: "#2b2d36",
+    text: "#b4b8c4",
+    halo: "#14161b",
+    casing: "#14161b",
+    sky: "#0e0f13",
+    horizon: "#1e2027",
+    fog: "#1b1d23",
+  },
+} as const
+
+const CHROME = {
+  day: {
+    frame: "border-neutral-200 bg-[#e6e7ea]",
+    card: "bg-white/90 text-neutral-700 shadow-[0_4px_14px_rgba(0,0,0,0.12)]",
+    cardSub: "text-neutral-500",
+    bar: "bg-white",
+    sep: "bg-neutral-200",
+    chip: "border-neutral-300 text-neutral-600 hover:bg-neutral-100",
+    link: "text-[#d4156a]",
+    toggle: "text-neutral-600 hover:bg-neutral-100",
+  },
+  night: {
+    frame: "border-neutral-700 bg-[#1b1d23]",
+    card: "bg-neutral-900/85 text-neutral-100 shadow-[0_4px_14px_rgba(0,0,0,0.4)]",
+    cardSub: "text-neutral-400",
+    bar: "bg-[#14161b]",
+    sep: "bg-white/15",
+    chip: "border-white/25 text-neutral-300 hover:bg-white/10",
+    link: "text-[#ff8cbc]",
+    toggle: "text-neutral-300 hover:bg-white/10",
+  },
+} as const
 
 const LNGLAT = TRACK.map((p) => [p[0], p[1]] as [number, number])
 const LAST = TRACK.length - 1
@@ -82,8 +145,19 @@ function line(from: number, to: number): LineFeature {
 
 const doneGradient = (p: number): ExpressionSpecification => {
   const stop = Math.min(0.9999, Math.max(0.0001, p))
-  return ["step", ["line-progress"], GOLD, stop, "rgba(255,209,102,0)"]
+  return ["step", ["line-progress"], ROSE, stop, "rgba(212,21,106,0)"]
 }
+
+// Flat altitude bands with soft, near-invisible steps: relief reads as a faint grey tone, not as a photo.
+function reliefColor(bands: readonly string[]): ExpressionSpecification {
+  const edges = [1700, 2100, 2500, 2800]
+  const stops: (number | string)[] = [1000, bands[0]]
+  edges.forEach((e, i) => stops.push(e - 1, bands[i], e + 1, bands[i + 1]))
+  stops.push(3400, bands[4])
+  return ["interpolate", ["linear"], ["elevation"], ...stops] as ExpressionSpecification
+}
+
+const D = THEMES.day
 
 const STYLE: StyleSpecification = {
   version: 8,
@@ -94,56 +168,37 @@ const STYLE: StyleSpecification = {
     dem: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
     shade: { type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json" },
   },
-  terrain: { source: "dem", exaggeration: 1.45 },
+  terrain: { source: "dem", exaggeration: 1.3 },
   sky: {
-    "sky-color": "#26325c",
-    "horizon-color": "#ff9a6b",
-    "fog-color": "#f7b38a",
+    "sky-color": D.sky,
+    "horizon-color": D.horizon,
+    "fog-color": D.fog,
     "sky-horizon-blend": 0.6,
     "horizon-fog-blend": 0.7,
-    "fog-ground-blend": 0.35,
+    "fog-ground-blend": 0.3,
     "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 10, 1, 12, 0.3],
   },
   layers: [
-    { id: "ground", type: "background", paint: { "background-color": "#1b2b36" } },
-    {
-      id: "landcover",
-      type: "fill",
-      source: "omt",
-      "source-layer": "landcover",
-      paint: {
-        "fill-color": [
-          "match",
-          ["get", "class"],
-          "wood", "#1c4a3a",
-          "grass", "#3d6b4a",
-          "farmland", "#4b6e47",
-          "wetland", "#2d5a52",
-          "rock", "#8a7b6c",
-          "sand", "#c9b58a",
-          "ice", "#e6f0f6",
-          "#2c4f40",
-        ],
-      },
-    },
+    { id: "ground", type: "background", paint: { "background-color": D.ground } },
+    { id: "relief", type: "color-relief", source: "shade", paint: { "color-relief-color": reliefColor(D.bands) } },
     {
       id: "landuse",
       type: "fill",
       source: "omt",
       "source-layer": "landuse",
       filter: ["match", ["get", "class"], ["residential", "commercial", "industrial"], true, false],
-      paint: { "fill-color": "#4a4458", "fill-opacity": 0.7 },
+      paint: { "fill-color": D.town, "fill-opacity": 0.9 },
     },
-    { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": "#1f7aa8" } },
+    { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": D.water } },
     {
       id: "hillshade",
       type: "hillshade",
       source: "shade",
       paint: {
-        "hillshade-shadow-color": "#070b1a",
-        "hillshade-highlight-color": "#ffd9a8",
-        "hillshade-accent-color": "#2a1b3d",
-        "hillshade-exaggeration": 0.55,
+        "hillshade-shadow-color": D.shadow,
+        "hillshade-highlight-color": D.highlight,
+        "hillshade-accent-color": D.shadow,
+        "hillshade-exaggeration": D.hillshade,
         "hillshade-illumination-direction": 290,
         "hillshade-illumination-anchor": "map",
       },
@@ -153,7 +208,7 @@ const STYLE: StyleSpecification = {
       type: "line",
       source: "omt",
       "source-layer": "waterway",
-      paint: { "line-color": "#3a9bc9", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 14, 2] },
+      paint: { "line-color": D.water, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.8, 14, 2.5] },
     },
     {
       id: "roads",
@@ -162,9 +217,8 @@ const STYLE: StyleSpecification = {
       "source-layer": "transportation",
       filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service"], true, false],
       paint: {
-        "line-color": "#f3c78e",
-        "line-opacity": 0.55,
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.4, 14, 2.2],
+        "line-color": D.road,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 14, 3.5],
       },
     },
     {
@@ -174,7 +228,7 @@ const STYLE: StyleSpecification = {
       "source-layer": "transportation",
       minzoom: 11,
       filter: ["match", ["get", "class"], ["path", "track"], true, false],
-      paint: { "line-color": "#e9d7b4", "line-opacity": 0.45, "line-width": 1, "line-dasharray": [2, 2] },
+      paint: { "line-color": D.trail, "line-opacity": 0.8, "line-width": 1.2, "line-dasharray": [2, 2] },
     },
     {
       id: "peaks",
@@ -194,7 +248,7 @@ const STYLE: StyleSpecification = {
         "text-size": 11,
         "text-anchor": "top",
       },
-      paint: { "text-color": SAND, "text-halo-color": "#0b1220", "text-halo-width": 1.5 },
+      paint: { "text-color": D.text, "text-halo-color": D.halo, "text-halo-width": 2 },
     },
     {
       id: "places",
@@ -207,9 +261,33 @@ const STYLE: StyleSpecification = {
         "text-font": ["Noto Sans Regular"],
         "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 14],
       },
-      paint: { "text-color": "#ffe9d0", "text-halo-color": "#0b1220", "text-halo-width": 1.5 },
+      paint: { "text-color": D.text, "text-halo-color": D.halo, "text-halo-width": 2 },
     },
   ],
+}
+
+function applyTheme(map: maplibregl.Map, theme: Theme) {
+  const t = THEMES[theme]
+  const set = (id: string, prop: Parameters<maplibregl.Map["setPaintProperty"]>[1], value: Parameters<maplibregl.Map["setPaintProperty"]>[2]) => {
+    if (map.getLayer(id)) map.setPaintProperty(id, prop, value)
+  }
+  set("ground", "background-color", t.ground)
+  set("relief", "color-relief-color", reliefColor(t.bands))
+  set("landuse", "fill-color", t.town)
+  set("water", "fill-color", t.water)
+  set("waterway", "line-color", t.water)
+  set("hillshade", "hillshade-shadow-color", t.shadow)
+  set("hillshade", "hillshade-accent-color", t.shadow)
+  set("hillshade", "hillshade-highlight-color", t.highlight)
+  set("hillshade", "hillshade-exaggeration", t.hillshade)
+  set("roads", "line-color", t.road)
+  set("trails", "line-color", t.trail)
+  for (const id of ["peaks", "places"]) {
+    set(id, "text-color", t.text)
+    set(id, "text-halo-color", t.halo)
+  }
+  set("route-casing", "line-color", t.casing)
+  map.setSky({ "sky-color": t.sky, "horizon-color": t.horizon, "fog-color": t.fog })
 }
 
 function hasWebGL() {
@@ -220,14 +298,22 @@ function hasWebGL() {
   }
 }
 
-type Api = { showStage(n: number): void; showOverview(): void; play(): void; stop(): void }
+type Api = {
+  showStage(n: number): void
+  showOverview(): void
+  play(): void
+  stop(): void
+  setTheme(theme: Theme): void
+}
 
 export default function TrekMap() {
   const container = useRef<HTMLDivElement>(null)
   const api = useRef<Api | null>(null)
+  const themeRef = useRef<Theme>("day")
   const [failed] = useState(() => !hasWebGL())
   const [stage, setStage] = useState<number | null>(null)
   const [playing, setPlaying] = useState(false)
+  const [theme, setTheme] = useState<Theme>("day")
 
   useEffect(() => {
     const el = container.current
@@ -249,7 +335,7 @@ export default function TrekMap() {
         "CooperativeGesturesHandler.MobileHelpText": "Deux doigts pour déplacer la carte",
       },
       attributionControl: { compact: true },
-      })
+    })
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: false }), "top-right")
 
     let dot: maplibregl.Marker | null = null
@@ -326,7 +412,7 @@ export default function TrekMap() {
       map.once("moveend", () => {
         if (token !== run) return
         const pulse = document.createElement("div")
-        pulse.className = cn("size-4 rounded-full bg-white ring-4 ring-[#ff4f8b]/70", "motion-safe:animate-pulse")
+        pulse.className = cn("size-4 rounded-full bg-white ring-4 ring-[#ff4d94]/70", "motion-safe:animate-pulse")
         dot = new maplibregl.Marker({ element: pulse }).setLngLat(LNGLAT[0]).addTo(map)
         raf = requestAnimationFrame(tick)
       })
@@ -343,62 +429,76 @@ export default function TrekMap() {
     map.on("load", () => {
       map.addSource("route", { type: "geojson", data: line(0, LAST), lineMetrics: true })
       map.addSource("stage", { type: "geojson", data: line(0, 0) })
+      const round = { "line-cap": "round", "line-join": "round" } as const
       map.addLayer({
         id: "route-glow",
         type: "line",
         source: "route",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": PINK, "line-width": 12, "line-blur": 9, "line-opacity": 0.55 },
+        layout: round,
+        paint: { "line-color": PINK, "line-width": 14, "line-blur": 10, "line-opacity": 0.4 },
+      })
+      map.addLayer({
+        id: "route-casing",
+        type: "line",
+        source: "route",
+        layout: round,
+        paint: { "line-color": THEMES.day.casing, "line-width": 8 },
       })
       map.addLayer({
         id: "route-line",
         type: "line",
         source: "route",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": PINK, "line-width": 3.5 },
+        layout: round,
+        paint: { "line-color": PINK, "line-width": 4.5 },
       })
       map.addLayer({
         id: "route-done",
         type: "line",
         source: "route",
-        layout: { "line-cap": "round", "line-join": "round" },
+        layout: round,
         paint: { "line-width": 5, "line-gradient": doneGradient(0) },
       })
       map.addLayer({
         id: "stage-glow",
         type: "line",
         source: "stage",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": SAND, "line-width": 14, "line-blur": 8, "line-opacity": 0.6 },
+        layout: round,
+        paint: { "line-color": PINK, "line-width": 18, "line-blur": 10, "line-opacity": 0.55 },
       })
       map.addLayer({
         id: "stage-line",
         type: "line",
         source: "stage",
-        layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": SAND, "line-width": 4.5 },
+        layout: round,
+        paint: { "line-color": "#ff1f7d", "line-width": 6 },
       })
 
-      DAYS.forEach((day, i) => {
+      NIGHTS.forEach((night, i) => {
         const n = i + 1
+        const day = DAYS[i]
         const btn = document.createElement("button")
         btn.type = "button"
         btn.textContent = String(n)
         btn.dataset.stage = String(n)
-        btn.setAttribute("aria-label", `Étape ${n}, ${day.date}`)
+        btn.setAttribute("aria-label", `Étape ${n}, ${day.date}, nuit à ${night.name}`)
         btn.className =
-          "flex size-7 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#ff4f8b] font-sans text-xs font-bold text-white shadow-[0_0_12px_rgba(255,79,139,0.9)] transition-transform hover:scale-110 data-active:scale-125 data-active:bg-white data-active:text-[#2d3047]"
+          "flex size-7 cursor-pointer items-center justify-center rounded-full border-2 border-[#ff4d94] bg-white font-sans text-xs font-bold text-[#d4156a] shadow-[0_2px_6px_rgba(0,0,0,0.3)] transition-transform hover:scale-110 data-active:scale-125 data-active:bg-[#ff4d94] data-active:text-white"
         btn.addEventListener("click", () => {
           stop()
           setStage(n)
         })
-        new maplibregl.Marker({ element: btn }).setLngLat(LNGLAT[STAGE_STARTS[i]]).addTo(map)
+        new maplibregl.Marker({ element: btn }).setLngLat(LNGLAT[night.index]).addTo(map)
       })
 
+      applyTheme(map, themeRef.current)
       showOverview()
     })
 
-    api.current = { showStage, showOverview, play, stop }
+    const changeTheme = (next: Theme) => {
+      if (map.getLayer("route-casing")) applyTheme(map, next)
+    }
+
+    api.current = { showStage, showOverview, play, stop, setTheme: changeTheme }
     return () => {
       stop()
       api.current = null
@@ -416,7 +516,13 @@ export default function TrekMap() {
     if (stage !== null) api.current?.showStage(stage)
   }, [stage])
 
+  useEffect(() => {
+    themeRef.current = theme
+    api.current?.setTheme(theme)
+  }, [theme])
+
   const info = stage ? stageStats(stage) : null
+  const c = CHROME[theme]
 
   if (failed) {
     return (
@@ -426,32 +532,37 @@ export default function TrekMap() {
     )
   }
 
+  const chip = (active: boolean) =>
+    active ? "border-[#ff4d94] bg-[#ff4d94] text-white" : c.chip
+
   return (
-    <div className="overflow-hidden rounded-lg border border-navy/80 bg-[#1b2b36] shadow-[0_14px_28px_rgba(45,48,71,0.25)]">
+    <div className={cn("overflow-hidden rounded-2xl border shadow-[0_14px_28px_rgba(45,48,71,0.2)]", c.frame)}>
       <div className="relative">
         <div ref={container} className="h-104 w-full sm:h-136" role="region" aria-label="Carte 3D du Tour du Queyras" />
-        <div className="pointer-events-none absolute top-3 left-3 max-w-[60%] rounded-md bg-navy/80 px-3 py-2 text-white backdrop-blur">
-          <p className="font-sans text-[0.65rem] font-semibold tracking-[0.2em] text-[#ffd166] uppercase">
+        <div className={cn("pointer-events-none absolute top-3 left-3 max-w-[60%] rounded-2xl px-3.5 py-2.5 backdrop-blur", c.card)}>
+          <p className="font-sans text-[0.65rem] font-bold tracking-[0.2em] text-[#ff4d94] uppercase">
             {stage ? `Étape ${stage} · ${DAYS[stage - 1].date}` : "Tour du Queyras"}
           </p>
-          <p className="mt-0.5 font-sans text-xs">
-            {info
-              ? `≈ ${info.km.toFixed(0)} km · D+ ≈ ${Math.round(info.up / 10) * 10} m · max ${Math.round(info.max / 10) * 10} m`
-              : `Boucle de ${(TOTAL / 1000).toFixed(0)} km · 9 jours`}
+          <p className="mt-0.5 font-sans text-sm font-semibold">
+            {stage ? `Nuit à ${NIGHTS[stage - 1].name}` : `${(TOTAL / 1000).toFixed(0)} km · ${NIGHTS.length} jours`}
+          </p>
+          <p className={cn("font-sans text-xs", c.cardSub)}>
+            {info &&
+              `≈ ${info.km.toFixed(0)} km · D+ ≈ ${Math.round(info.up / 10) * 10} m · max ${Math.round(info.max / 10) * 10} m`}
           </p>
         </div>
       </div>
 
-      <nav aria-label="Étapes sur la carte" className="flex items-center gap-2 overflow-x-auto bg-navy px-3 py-3">
+      <nav aria-label="Étapes sur la carte" className={cn("flex items-center gap-2 overflow-x-auto px-3 py-3", c.bar)}>
         <button
           type="button"
           aria-pressed={playing}
           onClick={() => (playing ? api.current?.stop() : api.current?.play())}
-          className="shrink-0 cursor-pointer rounded-full bg-[#ff4f8b] px-4 py-1.5 font-sans text-xs font-bold text-white transition-colors hover:bg-[#ff6f9f]"
+          className="shrink-0 cursor-pointer rounded-full bg-[#ff4d94] px-4 py-1.5 font-sans text-xs font-bold text-white transition-colors hover:bg-[#ff2d85]"
         >
           {playing ? "■ Stop" : "▶ Survol"}
         </button>
-        <span aria-hidden className="h-5 w-px shrink-0 bg-white/25" />
+        <span aria-hidden className={cn("h-5 w-px shrink-0", c.sep)} />
         <button
           type="button"
           aria-pressed={stage === null && !playing}
@@ -462,34 +573,45 @@ export default function TrekMap() {
           }}
           className={cn(
             "shrink-0 cursor-pointer rounded-full border px-3 py-1.5 font-sans text-xs font-semibold transition-colors",
-            stage === null && !playing ? "border-white bg-white text-navy" : "border-white/40 text-white hover:bg-white/15",
+            chip(stage === null && !playing),
           )}
         >
           Ensemble
         </button>
-        {DAYS.map((d) => (
+        {NIGHTS.map((night, i) => (
           <button
-            key={d.n}
+            key={night.name}
             type="button"
-            aria-pressed={stage === d.n}
-            aria-label={`Étape ${d.n}, ${d.date}`}
+            title={night.name}
+            aria-pressed={stage === i + 1}
+            aria-label={`Étape ${i + 1}, ${DAYS[i].date}, nuit à ${night.name}`}
             onClick={() => {
               api.current?.stop()
-              setStage(d.n)
+              setStage(i + 1)
             }}
             className={cn(
               "flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border font-sans text-xs font-semibold transition-colors",
-              stage === d.n ? "border-white bg-white text-navy" : "border-white/40 text-white hover:bg-white/15",
+              chip(stage === i + 1),
             )}
           >
-            {d.n}
+            {i + 1}
           </button>
         ))}
-        {stage && (
-          <a href={`#jour-${stage}`} className="ml-auto shrink-0 pl-2 font-sans text-xs font-semibold text-[#ffd166] underline-offset-2 hover:underline">
-            Photos du jour {stage}
-          </a>
-        )}
+        <div className="ml-auto flex shrink-0 items-center gap-3 pl-2">
+          {stage && (
+            <a href={`#jour-${stage}`} className={cn("font-sans text-xs font-semibold underline-offset-2 hover:underline", c.link)}>
+              Photos du jour {stage}
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => setTheme(theme === "day" ? "night" : "day")}
+            aria-label={theme === "day" ? "Passer la carte en mode nuit" : "Passer la carte en mode jour"}
+            className={cn("flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors", c.toggle)}
+          >
+            {theme === "day" ? <Moon className="size-4" aria-hidden /> : <Sun className="size-4" aria-hidden />}
+          </button>
+        </div>
       </nav>
     </div>
   )

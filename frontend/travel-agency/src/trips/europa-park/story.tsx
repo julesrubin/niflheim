@@ -111,7 +111,7 @@ export default function Story({ trip }: StoryProps) {
   return (
     <div className="mt-8">
       <p className="max-w-xl font-serif text-lg text-ink italic">
-        Samedi, un parc d'attractions. Dimanche, Strasbourg. Chaque photo a été notée au screamomètre, par un
+        Samedi, un parc d'attractions. Dimanche, Strasbourg. Chaque photo a reçu une note de frayeur, de 1 à 5, par un
         jury d'une personne, sans appel.
       </p>
 
@@ -121,7 +121,7 @@ export default function Story({ trip }: StoryProps) {
       <p className="mt-14 rounded-lg bg-blush/50 p-6 font-serif text-lg text-ink italic">
         Moyenne du week-end : 2,1 sur 5. Le plus gros frisson restait la file d'attente.
         <span className="mt-3 block text-right text-base text-navy not-italic">
-          Le juge unique et sans appel du screamomètre
+          Le jury (une personne, sans appel)
         </span>
       </p>
     </div>

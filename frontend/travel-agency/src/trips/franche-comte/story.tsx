@@ -69,7 +69,7 @@ const CARDS: Card[] = [
     name: "Le Rayon des Meules",
     rarity: "commune",
     day: "Sam. 10 mai",
-    caption: "De grosses meules sur étagères. Du fromage ? On veut y croire.",
+    caption: "Fais voir tes meules ! De grosses meules sur étagères, du fromage ? On veut y croire.",
     alt: "Des étagères en bois portant de grands disques ronds dans une pièce aux murs blancs.",
   },
   {

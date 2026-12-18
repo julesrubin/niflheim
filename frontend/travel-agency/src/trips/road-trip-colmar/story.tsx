@@ -63,7 +63,7 @@ const STAGES: Stage[] = [
         file: "20241109_231744_IMG_3835.webp",
         time: "23 h 17",
         alt: "Deux paires de chaussettes roulées en boule sur un lit d'hôtel",
-        caption: "Parc fermé : les chaussettes aussi ont eu une longue journée.",
+        caption: "Une technique infaillible pour partir une semaine en vacances avec un mini sac.",
       },
     ],
   },
