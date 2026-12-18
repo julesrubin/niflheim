@@ -106,7 +106,7 @@ export function TideDay({ day, firstDay }: { day: Day; firstDay: boolean }) {
             })}
           </div>
 
-          <div className="relative mt-1 h-4 text-[0.7rem] text-stone" aria-hidden>
+          <div className="relative mt-1 mb-2 h-6 text-[0.7rem] leading-4 text-stone" aria-hidden>
             {[12, 16, 20].map((h) => (
               <span key={h} className="absolute -translate-x-1/2" style={{ left: `${(xOf(h) / W) * 100}%` }}>
                 {h} h
@@ -115,9 +115,10 @@ export function TideDay({ day, firstDay }: { day: Day; firstDay: boolean }) {
           </div>
 
           {several && (
-            <div className="mt-3">
+            <div className="mt-1">
               <label htmlFor={`${id}-r`} className="text-sm font-medium text-navy">
                 Niveau d'eau
+                {" "}
                 <span className="ml-2 font-normal text-stone">{clock(t)}</span>
               </label>
               <input
@@ -133,11 +134,11 @@ export function TideDay({ day, firstDay }: { day: Day; firstDay: boolean }) {
               />
             </div>
           )}
-          <p className="mt-1 text-xs text-stone italic">Marée imaginaire. Les heures des photos, elles, sont vraies.</p>
+          <p className="mt-2 text-xs text-stone italic">Marée imaginaire. Les heures des photos, elles, sont vraies.</p>
         </div>
 
         <figure className="mx-auto w-full max-w-xs border border-navy/80 bg-white p-3 pb-4 shadow-[0_14px_28px_rgba(45,48,71,0.18)] md:-rotate-1">
-          <div className="relative aspect-4/5 overflow-hidden border border-navy/20 bg-blush/40">
+          <div className="relative aspect-[4/5] overflow-hidden border border-navy/20 bg-blush/40">
             {day.shots.map((s, i) => (
               <img
                 key={s.file}
