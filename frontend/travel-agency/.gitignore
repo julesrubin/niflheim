@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Trip story photos: resized locally for dev, uploaded to the bucket out of band
+public/trip-photos

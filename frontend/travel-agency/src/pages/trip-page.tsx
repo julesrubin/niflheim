@@ -1,4 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { Suspense } from "react"
 import { Link, useParams } from "react-router"
 
 import { Container } from "@/components/layout/container"
@@ -8,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { REGIONS, TRIPS } from "@/data/trips"
 import { filterHref } from "@/lib/filters"
+import { renderStory } from "@/trips/registry"
 import { NotFoundPage } from "./not-found-page"
 
 export function TripPage() {
@@ -16,6 +18,7 @@ export function TripPage() {
   if (index === -1) return <NotFoundPage />
 
   const trip = TRIPS[index]
+  const story = renderStory(trip)
   const previous = TRIPS[(index - 1 + TRIPS.length) % TRIPS.length]
   const next = TRIPS[(index + 1) % TRIPS.length]
 
@@ -37,6 +40,21 @@ export function TripPage() {
         </ol>
       </nav>
 
+      {story ? (
+        <article className="mt-8">
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="secondary" className="tracking-[0.15em] uppercase">{REGIONS[trip.region]}</Badge>
+            {trip.roadTrip && <Badge variant="outline" className="border-navy/30 tracking-[0.15em] uppercase">Road trip</Badge>}
+          </div>
+          <h1 className="mt-4 font-serif text-4xl font-semibold text-navy sm:text-5xl">{trip.name}</h1>
+          <div className="mt-4 text-ink">
+            <TripDetails trip={trip} />
+          </div>
+          <Suspense fallback={null}>
+            {story}
+          </Suspense>
+        </article>
+      ) : (
       <article className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="mx-auto w-full max-w-lg -rotate-1 border border-navy/80 bg-white p-3 pb-12 shadow-[0_14px_28px_rgba(45,48,71,0.18)]">
           <TripImage trip={trip} priority className="w-full" />
@@ -62,6 +80,7 @@ export function TripPage() {
           </Button>
         </div>
       </article>
+      )}
 
       <nav aria-label="Voyage précédent et suivant" className="mt-20 grid gap-4 border-t border-navy/15 pt-8 sm:grid-cols-2">
         <Link to={`/trips/${previous.slug}`} className="group rounded-lg p-4 transition-colors hover:bg-blush/40">

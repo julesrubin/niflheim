@@ -1,6 +1,7 @@
-import { CalendarDaysIcon, UsersIcon, WalletIcon, type LucideIcon } from "lucide-react"
+import { CalendarDaysIcon, ClockIcon, UsersIcon, WalletIcon, type LucideIcon } from "lucide-react"
 
 import type { Trip } from "@/data/trips"
+import { formatTripDates } from "@/lib/dates"
 import { cn } from "@/lib/utils"
 
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })
@@ -9,7 +10,8 @@ type Detail = { icon: LucideIcon; label: string; value: string }
 
 function details(trip: Trip): Detail[] {
   const rows: (Detail | null)[] = [
-    trip.duration ? { icon: CalendarDaysIcon, label: "Durée", value: trip.duration } : null,
+    trip.start ? { icon: CalendarDaysIcon, label: "Dates", value: formatTripDates(trip.start, trip.end) } : null,
+    trip.duration ? { icon: ClockIcon, label: "Durée", value: trip.duration } : null,
     trip.budget !== null ? { icon: WalletIcon, label: "Budget", value: euros.format(trip.budget) } : null,
     { icon: UsersIcon, label: "Avec qui", value: trip.who },
   ]

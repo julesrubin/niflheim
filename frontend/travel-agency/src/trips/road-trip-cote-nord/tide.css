@@ -1,0 +1,38 @@
+.tide-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.tide-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1f628e55, #0b446a99);
+}
+.tide-range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1f628e55, #0b446a99);
+}
+.tide-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #2d3047;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.tide-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #2d3047;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.tide-range:focus-visible {
+  outline: 2px solid #1f628e;
+  outline-offset: 2px;
+  border-radius: 6px;
+}

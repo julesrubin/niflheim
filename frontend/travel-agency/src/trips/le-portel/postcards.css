@@ -1,0 +1,14 @@
+@keyframes postcard-in-next {
+  from { opacity: 0; transform: translateX(60px) rotate(6deg); }
+}
+@keyframes postcard-in-prev {
+  from { opacity: 0; transform: translateX(-60px) rotate(-6deg); }
+}
+.postcard-in-next { animation: postcard-in-next 0.35s ease-out; }
+.postcard-in-prev { animation: postcard-in-prev 0.35s ease-out; }
+.postcard-flip { transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
+.postcard-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .postcard-in-next, .postcard-in-prev { animation: none; }
+  .postcard-flip { transition: none; }
+}
