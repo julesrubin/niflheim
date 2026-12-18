@@ -23,8 +23,8 @@ export const REGIONS: Record<Region, string> = {
 const covers = import.meta.glob<{ cover?: string }>("../trips/*/meta.ts", { eager: true })
 
 /** Europe trip without a recorded budget (budgets are left out on purpose for the newer trips). */
-function trip(slug: string, name: string, duration: string, who: string): Trip {
-  return { slug, name, region: "europe", roadTrip: false, duration, budget: null, who }
+function trip(slug: string, name: string, duration: string, who: string, roadTrip = false): Trip {
+  return { slug, name, region: "europe", roadTrip, duration, budget: null, who }
 }
 
 // The first six were migrated from the jsonbin "trips-data" bin, which the static site fetched at load time.
@@ -94,6 +94,7 @@ const BASE_TRIPS: Trip[] = [
   trip("le-portel", "Le Portel", "3 jours 2 nuits", "Entre copains"),
   trip("londres", "Londres", "5 jours 4 nuits", "En couple"),
   trip("bordeaux", "Bordeaux", "3 jours 2 nuits", "En couple"),
+  trip("road-trip-colmar", "Road trip : de Lille à Colmar", "3 jours 2 nuits", "En couple", true),
 ]
 
 export const TRIPS: Trip[] = BASE_TRIPS.map((t) => {
