@@ -92,7 +92,6 @@ export default function Story({ trip }: StoryProps) {
 
       <footer className="mt-16 border-t border-navy/15 pt-6 text-center">
         <p className="font-serif text-lg text-navy">Millésime novembre 2025 : à conserver au frais, à relire sans modération.</p>
-        <p className="mt-2 text-sm text-stone italic">Le sommelier de façades, diplômé de trois nefs</p>
       </footer>
     </div>
   )

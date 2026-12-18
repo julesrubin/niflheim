@@ -86,9 +86,6 @@ export default function Story(_props: StoryProps) {
 
       <p className="mt-10 text-center font-serif text-navy">
         Forfait expiré, courbatures valides jusqu'à jeudi.
-        <span className="mt-1 block text-sm tracking-wide text-stone italic">
-          Le préposé aux portiques, désolé pour dimanche
-        </span>
       </p>
     </div>
   )

@@ -66,7 +66,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-12 border-t border-navy/15 pt-6 text-right font-serif text-ink">
         Fin du fil. Lucie a tout lu, parfois en différé.
-        <span className="mt-1 block text-sm text-stone italic">Le correspondant officiel de Madrid (une seule abonnée, mais fidèle)</span>
       </p>
     </div>
   )

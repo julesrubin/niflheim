@@ -64,9 +64,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-16 border-t border-navy/15 pt-6 font-serif text-lg text-ink">
         Quatre États, deux nuits, zéro raccourci utile.
-        <span className="mt-1 block text-right text-sm text-stone italic">
-          Le copilote qui connaissait un raccourci
-        </span>
       </p>
     </div>
   )

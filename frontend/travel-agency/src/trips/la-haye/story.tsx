@@ -195,7 +195,6 @@ export default function Story({ trip }: StoryProps) {
       <p className="mt-8 font-serif text-lg text-navy">
         Fin de la visite : la sortie est par la boutique, il n'y a pas de boutique.
       </p>
-      <p className="mt-1 text-sm tracking-[0.15em] text-stone uppercase">Le guide-conférencier qui lisait tous les cartels à voix haute</p>
     </section>
   )
 }

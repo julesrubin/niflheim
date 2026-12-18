@@ -179,9 +179,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-14 border-t border-navy/15 pt-6 font-serif text-lg text-navy italic">
         Bilan du carnet : 7 fiches, dont 3 bien emplumées.
-        <span className="mt-1 block text-sm text-stone not-italic">
-          — Le signataire de noms latins très douteux
-        </span>
       </p>
     </div>
   )

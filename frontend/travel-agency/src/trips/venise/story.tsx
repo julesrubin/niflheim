@@ -159,7 +159,6 @@ export default function Story({ trip }: StoryProps) {
         <p className="font-serif text-xl text-navy">
           Venise en février : du soleil le mardi, de la brume le jeudi, et jamais un mauvais plan.
         </p>
-        <p className="mt-2 text-sm tracking-[0.15em] text-stone uppercase">Le préposé au stationnement des gondoles</p>
       </footer>
     </div>
   )

@@ -48,7 +48,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-12 border-t border-navy/15 pt-6 text-right font-serif text-ink">
         Fin de traversée : cap sur Lille, l'esprit encore au large.
-        <span className="mt-1 block text-sm text-stone italic">Le capitaine à quatre roues (grade décerné par lui-même)</span>
       </p>
     </div>
   )

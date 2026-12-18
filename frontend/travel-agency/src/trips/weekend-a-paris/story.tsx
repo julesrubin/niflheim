@@ -134,9 +134,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-14 border-t border-navy/15 pt-6 font-serif text-lg text-navy italic">
         46 minutes de balade, une nuit entière de lumière.
-        <span className="mt-1 block text-sm text-stone not-italic">
-          — Le responsable officiel de la tombée de la nuit
-        </span>
       </p>
     </div>
   )

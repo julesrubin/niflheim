@@ -220,7 +220,6 @@ export default function Story(_props: StoryProps) {
             ? "Album complet. Il manque la carte « Sieste », éditée en trop petite quantité."
             : "Album incomplet : il manque encore des cartes, et probablement la carte « Sieste »."}
         </p>
-        <p className="mt-3 text-xs tracking-[0.2em] text-stone uppercase">Le diplômé en fouilles de bac à sable</p>
       </div>
     </section>
   )

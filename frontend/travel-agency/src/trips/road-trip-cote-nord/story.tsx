@@ -18,7 +18,6 @@ export default function Story(_props: StoryProps) {
 
       <p className="mt-12 border-t border-navy/15 pt-6 text-right font-serif text-ink">
         Cinq marées, zéro horaire fiable, tous les souvenirs à l'heure.
-        <span className="mt-1 block text-sm text-stone italic">Le coordinateur (très approximatif) des marées</span>
       </p>
     </div>
   )

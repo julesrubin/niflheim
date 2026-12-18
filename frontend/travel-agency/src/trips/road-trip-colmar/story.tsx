@@ -294,7 +294,7 @@ export default function Story({ trip }: StoryProps) {
       </div>
 
       <p className="mt-14 border-t border-navy/20 pt-4 text-right font-serif text-ink italic">
-        Arrivée, 11 novembre, aucun point de pénalité. <span className="not-italic">— Le copilote qui lisait la carte à l'envers</span>
+        Arrivée, 11 novembre, aucun point de pénalité.
       </p>
     </div>
   )

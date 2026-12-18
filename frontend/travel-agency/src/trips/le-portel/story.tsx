@@ -71,7 +71,6 @@ export default function Story(_props: StoryProps) {
       </div>
       <p className="mt-8 font-serif text-lg text-navy">
         Il a fait beau, on a mangé des glaces, les canons pointaient bien vers l'ennemi héréditaire.
-        <span className="mt-1 block text-sm text-stone italic">Le responsable (non officiel) de la marée basse</span>
       </p>
     </section>
   )

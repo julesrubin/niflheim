@@ -206,7 +206,6 @@ export default function Story(_props: StoryProps) {
 
       <p className="mt-16 border-t border-navy/15 pt-6 text-right font-serif text-ink">
         Sept jours de marche, deux sacs, une seule direction : devant.
-        <span className="mt-1 block text-sm text-stone italic">Le sherpa à chapeau mou (promu par lui-même)</span>
       </p>
     </div>
   )

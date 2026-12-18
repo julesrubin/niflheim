@@ -120,9 +120,6 @@ export default function Story({ trip }: StoryProps) {
 
       <p className="mt-14 rounded-lg bg-blush/50 p-6 font-serif text-lg text-ink italic">
         Moyenne du week-end : 2,1 sur 5. Le plus gros frisson restait la file d'attente.
-        <span className="mt-3 block text-right text-base text-navy not-italic">
-          Le jury (une personne, sans appel)
-        </span>
       </p>
     </div>
   )
