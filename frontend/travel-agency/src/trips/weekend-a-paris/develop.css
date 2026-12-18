@@ -1,0 +1,21 @@
+/* Polaroid "developing": dark, blurred and colourless until revealed. */
+.develop-img {
+  filter: brightness(0.18) blur(7px) saturate(0.15) sepia(0.5);
+  transition: filter 2.4s ease-out;
+}
+.develop-img[data-developed="true"] {
+  filter: none;
+}
+.develop-note {
+  opacity: 0.25;
+  transition: opacity 2.4s ease-out 0.6s;
+}
+.develop-note[data-developed="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .develop-img,
+  .develop-note {
+    transition: none;
+  }
+}
