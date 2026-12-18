@@ -4,16 +4,16 @@ import { assetUrl } from "@/data/trips"
 import "@/styles/amsterdam-surprise.css"
 
 const DETAILS = [
-  ["Passagère", "Lucie"],
+  ["Conductrice", "Lucie"],
   ["Départ", "Ven. 26 mars 2027"],
   ["Retour", "Lun. 29 mars 2027"],
   ["Transport", "Voiture"],
-  ["Siège", "1A · Copilote"],
+  ["Siège", "1A · Au volant"],
   ["Occasion", "Week-end de Pâques"],
 ] as const
 
 const STUB = [
-  ["Passagère", "Lucie"],
+  ["Pilote", "Lucie"],
   ["Destination", "AMS"],
   ["Siège", "1A"],
 ] as const
@@ -27,9 +27,9 @@ const PHOTOS = [
     side: "left",
   },
   {
-    file: "amsterdam-2e-fois.webp",
-    alt: "Un canal d'Amsterdam au coucher du soleil",
-    position: "50% 65%",
+    file: "amsterdam-2e-fois-couple.webp",
+    alt: "Lucie et Jules sur un pont d'Amsterdam, devant un ciel rose et violet au coucher du soleil",
+    position: "50% 68%",
     caption: "Amsterdam, 2e fois",
     side: "right",
   },
@@ -89,22 +89,16 @@ export default function AmsterdamSurprisePage() {
         <section className="message">
           <p>Lucie,</p>
           <p>
-            Bon. Tu organises des voyages pour tout le monde depuis des années, et là j'ai décidé de te piquer le job.
+            Bon. Tu organises des voyages pour tout le monde depuis des années, et là j'ai décidé de te piquer le job. Et cette fois je ne m'arrêterai pas au PowerPoint !
+          </p>
+          <p>
             Destination : <strong>Amsterdam</strong>.
           </p>
-          <p>Oui, là où on avait dansé sur du Doc Gynéco. Mais cette fois, pas de copains. Juste toi, moi et la voiture.</p>
-          <p>
-            C'est le week-end de Pâques, donc au programme : des chocolats, du croque-monsieur et des blagues pourries à
-            3 € le calembour.
-          </p>
-          <p>Je conduis, tu choisis la musique. Pour le reste, c'est surprise.</p>
-          <p className="message__ps">PS : n'oublie pas ta carte d'identité, cette fois.</p>
-          <p>Je t'aime 🌷</p>
-          <p className="message__signature">
-            À très vite,
-            <br />
-            Ton chauffeur râleur
-          </p>
+          <p>C'est là-bas qu'on s'est aimés pour la première fois. Mais cette fois, pas de copains. Juste toi et moi.</p>
+          <p>Tu conduis, je m'occupe de la musique et du GPS. Pour le reste, c'est surprise (mais ça devrait te plaire 🍀).</p>
+          <p className="message__ps">PS : n'oublie pas ta carte d'identité.</p>
+          <p>Je t'aime ❤️</p>
+          <p className="message__signature">Jules</p>
         </section>
 
         <section className="polaroids" aria-label="Photos">
