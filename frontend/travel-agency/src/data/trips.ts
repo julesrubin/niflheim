@@ -97,6 +97,7 @@ const BASE_TRIPS: Trip[] = [
   trip("road-trip-cote-nord", "Road trip : de Lille à Étretat", "5 jours 4 nuits", "En couple", true),
   trip("lyon", "Lyon", "2 jours 1 nuit", "En couple"),
   trip("road-trip-colmar", "Road trip : de Lille à Colmar", "3 jours 2 nuits", "En couple", true),
+  trip("road-trip-bretagne", "Road trip : de Lille à la Bretagne", "7 jours 6 nuits", "En couple", true),
 ]
 
 export const TRIPS: Trip[] = BASE_TRIPS.map((t) => {
