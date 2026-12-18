@@ -142,6 +142,8 @@ function useActiveStage(ids: string[]) {
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         if (visible[0]) setActive(visible[0].target.id)
+        // Scrolled back above the first stage: nothing crosses the band, so reset to it.
+        else if (entries.some((e) => e.target.id === ids[0] && e.boundingClientRect.top > 0)) setActive(ids[0])
       },
       { rootMargin: "-30% 0px -60% 0px" },
     )
