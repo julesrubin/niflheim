@@ -99,6 +99,7 @@ const BASE_TRIPS: Trip[] = [
   trip("road-trip-colmar", "Road trip : de Lille à Colmar", "3 jours 2 nuits", "En couple", true),
   trip("road-trip-bretagne", "Road trip : de Lille à la Bretagne", "7 jours 6 nuits", "En couple", true),
   trip("trek-tour-du-queyras", "Trek : le Tour du Queyras", "9 jours 8 nuits", "En couple"),
+  trip("ski-vosges", "Ski dans les Vosges", "4 jours 3 nuits", "En couple"),
   trip("madrid", "Madrid", "4 jours 3 nuits", "En solo, Lucie bossait"),
 ]
 
