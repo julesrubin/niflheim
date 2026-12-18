@@ -38,7 +38,7 @@ function Ridge({ active }: { active: number }) {
   return (
     <nav
       aria-label="Étapes du trek"
-      className="sticky top-0 z-30 -mx-4 border-b border-navy/15 bg-paper/95 backdrop-blur sm:mx-0 sm:rounded-b-md sm:border-x"
+      className="sticky top-16 z-30 lg:top-20 -mx-4 border-b border-navy/15 bg-paper/95 backdrop-blur sm:mx-0 sm:rounded-b-md sm:border-x"
     >
       <div ref={scroller} className="overflow-x-auto">
         <div className="relative h-[88px] min-w-[540px]">
